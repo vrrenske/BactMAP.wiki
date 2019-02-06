@@ -1,7 +1,10 @@
+<img src= "https://github.com/vrrenske/BactMAP/blob/master/logo_bactmap_pink.png" width="100" height="100" />
+
+[Home](https://github.com/vrrenske/BactMAP/wiki)
+
 ### Getting Started
-1. [Home](https://github.com/vrrenske/BactMAP/wiki)
-2. [Download & Install](https://github.com/vrrenske/BactMAP/wiki/Download-&-Install-BactMAP)
-3. [Import Data](https://github.com/vrrenske/BactMAP/wiki/Importing-data-using-BactMAP)
+1. [Download & Install](https://github.com/vrrenske/BactMAP/wiki/Download-&-Install-BactMAP)
+2. [Import Data](https://github.com/vrrenske/BactMAP/wiki/Importing-data-using-BactMAP)
 
 ### Data Structure
 1. [Mesh]()
