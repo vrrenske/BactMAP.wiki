@@ -1,4 +1,4 @@
------------------
+
 [<img src= "https://github.com/vrrenske/BactMAP/blob/master/logo_bactmap_pink.png" width="110" height="110" />](https://github.com/vrrenske/BactMAP/wiki)
 ----------------------
 ### Getting Started
@@ -29,4 +29,3 @@
 1. [Plotting Spot Localization](https://github.com/vrrenske/BactMAP/wiki/Plotting-spots-using-createPlotlist())
 2. [Comparing Segmentations]()
 3. [Plotting Genealogy]()
-------------------------
