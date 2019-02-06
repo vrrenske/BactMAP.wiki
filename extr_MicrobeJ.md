@@ -5,16 +5,14 @@
 Upload the output of MicrobeJ into R. Upto now the code supports fluorescent localization data & cell outlines, both saved as seperate .CSV or .TXT files in the MicrobeJ GUI by first pressing <right click> -> expand all on one of the Results columns and then pressing <right click> -> export for both the cell contour dataset and the fluorescent localization dataset.
 
 ## Usage
-extr.MicrobeJ(dataloc, spotloc, mag)
-Arguments
-dataloc	
-path of the exported microbeJ comma-seperated file (.csv or .txt) containing the outlines of the bacterial cells.
+`extr.MicrobeJ(dataloc, spotloc, mag)`
 
-spotloc	
-path of the exported microbeJ comma-seperated file (.csv or .txt) containing the sub-directory with fluorescent spot coordinates
+## Arguments
+* **dataloc**: path of the exported microbeJ comma-seperated file (.csv or .txt) containing the outlines of the bacterial cells.
 
-mag	
-the pixel conversion factor to be used
+* **spotloc**: path of the exported microbeJ comma-seperated file (.csv or .txt) containing the sub-directory with fluorescent spot coordinates
+
+* **mag**: the pixel conversion factor to be used (see [addPixels2um](https://github.com/vrrenske/BactMAP/wiki/addPixels2um))
 
 ## Details
 Input either dataloc, spotloc or both to receive a list of dataframes containing the microbeJ data.
