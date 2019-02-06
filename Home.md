@@ -1,4 +1,4 @@
-Welcome to the shinyspots wiki! This is the development page for my first R package **BactMAP**. 
+Welcome to this wiki! This is the development page for my first R package **BactMAP**. 
 
 This package is made to make it easier for microbiologists to combine and analyse segmentation & fluorescence data derived from custom software like Oufti, Morphometrics, MicrobeJ or Supersegger. There are standard functions for importing several popular programs, but also options for importing CSVs or Matlab files with a specific structure. If your favorite segmentation or spot detection program is missing, don't hesitate to ask!
 
