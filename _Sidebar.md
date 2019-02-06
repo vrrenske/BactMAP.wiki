@@ -27,5 +27,5 @@
 ---------------------
 ### Examples
 1. [Plotting Spot Localization](https://github.com/vrrenske/BactMAP/wiki/Plotting-spots-using-createPlotlist())
-2. [Comparing Segmentations]()
+2. [Comparing Segmentations](https://github.com/vrrenske/BactMAP/wiki/Comparing_Segmentations)
 3. [Plotting Genealogy]()
