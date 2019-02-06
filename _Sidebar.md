@@ -1,4 +1,4 @@
-[<img src= "https://github.com/vrrenske/BactMAP/blob/master/logo_bactmap_pink.png" width="110" height="120" />](https://github.com/vrrenske/BactMAP/wiki)
+[<img src= "https://github.com/vrrenske/BactMAP/blob/master/logo_bactmap_pink.png" width="110" height="110" />](https://github.com/vrrenske/BactMAP/wiki)
 
 ### Getting Started
 1. [Download & Install](https://github.com/vrrenske/BactMAP/wiki/Download-&-Install-BactMAP)
