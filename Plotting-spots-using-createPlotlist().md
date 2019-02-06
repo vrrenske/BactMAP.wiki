@@ -78,7 +78,7 @@ cannot be detected in every cell.
 plotRaw(meshdata=SMC_mesh$mesh, spotdata=SMC_extrP$spotframe, frameN=1)
 ```
 
-![](SpotLoc_files/figure-gfm/plot_raws-1.png)<!-- -->
+<img src="https://github.com/vrrenske/bactMAPdata/blob/master/figure-gfm/plot_raws-1.png"/><!-- -->
 
 To get the relative spot localization of SMC inside the cell, use the
 function *bactMAP::spotsInBox()* (check *?spotsInBox* for more details).
@@ -172,7 +172,7 @@ left-right/top-bottom:
   - *Histograms* show histograms of the localizations on the length
     axes, faceted based on cell length the same way as *qplots*.
 
-![](SpotLoc_files/figure-gfm/output_plots2-1.png)<!-- -->
+<img src="https://github.com/vrrenske/bactMAPdata/blob/master/figure-gfm/output_plots2-1.png" />
 
 *createPlotList()* has more basic options:
 
@@ -189,7 +189,7 @@ make it easier to choose, you can check the palletes by using
 showCurrentPalettes()
 ```
 
-![](SpotLoc_files/figure-gfm/palettes-1.png)<!-- -->
+<img src="https://github.com/vrrenske/bactMAPdata/blob/master/figure-gfm/palettes-1.png" /><!-- -->
 
 If there is a specific color palette you would like to add manually, you
 can do this with the function
@@ -198,8 +198,6 @@ can do this with the function
 ``` r
 addPalette(palList = list("#740001","#ae0001", "#eeba30"), palName="Gryffindor") #Top popular palette from www.color-hex.com
 ```
-
-![](SpotLoc_files/figure-gfm/addPalette-1.png)<!-- -->
 
 ### Side-Plots & groups
 
@@ -216,8 +214,7 @@ SMCplots <- createPlotlist(spotdata = SMC_relative$spots_relative,
                            AllPlot=TRUE, 
                            colorpalette = "YellowHot")
 ```
-
-![](SpotLoc_files/figure-gfm/allplotsFALSEplot-1.png)<!-- -->
+<img src ="https://github.com/vrrenske/bactMAPdata/blob/master/figure-gfm/allplotsFALSEplot-1.png" /><!-- -->
 
 ## Manipulating Plots with ggplot2
 
@@ -231,7 +228,7 @@ possible to do this using the standard ggplot-commands. Some examples:
 Plotsingle <-  SMCplots$lengthplot + viridis::scale_fill_viridis(option="magma")
 ```
 
-![](SpotLoc_files/figure-gfm/plotcolorplots-1.png)<!-- -->
+<img src="https://github.com/vrrenske/bactMAPdata/blob/master/figure-gfm/plotcolorplots-1.png" />
 
 ``` r
 ## change axis titles:
@@ -249,7 +246,7 @@ PlotOverlay <- SMCplots$lengthplot + geom_point(aes(x=num, y=Lmid), size=1, colo
 grid.arrange(PlotTitleChange, PlotNoText, PlotFlip, PlotOverlay)
 ```
 
-![](SpotLoc_files/figure-gfm/otherggs-1.png)<!-- -->
+<img src="https://github.com/vrrenske/bactMAPdata/blob/master/figure-gfm/otherggs-1.png" />
 
 ## References
 
