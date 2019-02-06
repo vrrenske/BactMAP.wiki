@@ -1,8 +1,9 @@
+The SuperSegger output is generally the *Clist*, a 2- or 3-dimensional matrix containing information about each cell. For now, BactMAP supports the extraction of two types of SuperSegger information: the cell masks and, when interested in plotting cell genealogy, the Clist containing parent-child information. To extract the cell masks, use *extr_SuperSeggerCells*, to extract the genealogy information, use *extr_SuperSeggerClist*. 
+
 # Extr_SuperSeggerCells
-_Convert SuperSegger cell outlines to standard BactMAP format_
 
 ## Description
-extr_SuperSeggerCells takes the mask created by SuperSegger of each cell (and if available, timepoint) and saves this as a *mesh* dataframe.
+*extr_SuperSeggerCells* takes the mask created by SuperSegger of each cell (and if available, timepoint) and saves this as a *mesh* dataframe.
 
 ## Usage 
 `extr_SuperSeggerCells(loc, frames, mag)`
@@ -32,7 +33,7 @@ the magnification conversion factor used
 # Extr_SuperSeggerClist
 
 ## Description
-extr_SuperSeggerClist converts the Clist from SuperSegger into a list of dataframes, most importantly containing information on cell genealogy.
+*extr_SuperSeggerClist* converts the Clist from SuperSegger into a list of dataframes, most importantly containing information on cell genealogy.
 
 ## Usage
 `extr_SuperSeggerClist(matfile, trim.Orphans=TRUE)`
@@ -57,7 +58,7 @@ when trim.Orphans = TRUE, the orphan cells are listed here
 the parent-child relation of the cells in network format, compatible with e.g. [ggnetwork](https://github.com/briatte/ggnetwork)
 
 **phylos**
-a list of phylo-objects (compatible with [ggtree](https://yulab-smu.github.io/treedata-book/) and [ape](https://cran.r-project.org/web/packages/ape/ape.pdf)
+a list of phylo-objects (compatible with [ggtree](https://yulab-smu.github.io/treedata-book/) and [ape](https://cran.r-project.org/web/packages/ape/ape.pdf))
 
 **data_attributes**: the parent-daughter relationship of each phylo-object in data.frame format, containing all Clist information. Useful for adding information to ggtrees.
 
