@@ -19,7 +19,7 @@ Now, only the peak fitter and tracker output data from ISBatch are standardly im
 program                                             | function:
 --------------------------------------------------- | -----------------------------------------------------------------------
 [ISBatch](http://singlemolecule.github.io/iSBatch/) | [extr_ISBatch()](https://github.com/vrrenske/BactMAP/wiki/extr_ISBatch)
-custom import from other program                    | [extr_Spots()][https://github.com/vrrenske/BactMAP/wiki/extr_ISBatch]
+custom import from other program                    | [extr_Spots()](https://github.com/vrrenske/BactMAP/wiki/extr_ISBatch)
 
 
 ## TIFF data
