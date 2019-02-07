@@ -6,26 +6,26 @@
 2. [Import Data](https://github.com/vrrenske/BactMAP/wiki/Importing-data-using-BactMAP)
 ------------------
 ### Data Structure
-1. [Mesh]()
-2. [Spots]()
-3. [Objects]()
-4. [Raw Image]()
-5. [Phylogeny]()
-6. [cellList]()
+1. [Mesh](https://github.com/vrrenske/BactMAP/wiki/mesh)
+2. [Spots](https://github.com/vrrenske/BactMAP/wiki/spots)
+3. [Objects](https://github.com/vrrenske/BactMAP/wiki/objects)
+4. [Raw Image](https://github.com/vrrenske/BactMAP/wiki/raw-images)
+5. [Phylogeny](https://github.com/vrrenske/BactMAP/wiki/phylogeny)
+6. [cellList](https://github.com/vrrenske/BactMAP/wiki/cellList)
 ------------------
 ### Plotting
-1. [Overview]()
-2. [Using TIFFs]()
-3. [Localization]()
-4. [Timelapse]()
+1. [Overview](https://github.com/vrrenske/BactMAP/wiki/Overview-of-Plot-Functions)
+2. [Using TIFFs](https://github.com/vrrenske/BactMAP/wiki/Plots-using-TIFFs)
+3. [Localization](https://github.com/vrrenske/BactMAP/wiki/Localization-Plotting)
+4. [Timelapse](https://github.com/vrrenske/BactMAP/wiki/Vizualizing-Time-Lapses)
 -----------------
 ### Utilities
-1. [Saving Data]()
-2. [Color Palettes]()
-3. [Pixel-micron conversion]()
-4. [Combining data]()
+1. [Saving Data](https://github.com/vrrenske/BactMAP/wiki/Saving-Data)
+2. [Color Palettes](https://github.com/vrrenske/BactMAP/wiki/Color-Palettes)
+3. [Pixel-micron conversion](https://github.com/vrrenske/BactMAP/wiki/Pixels2um)
+4. [Combining data](https://github.com/vrrenske/BactMAP/wiki/Combining-Dataframes)
 ---------------------
 ### Examples
 1. [Plotting Spot Localization](https://github.com/vrrenske/BactMAP/wiki/Plotting-spots-using-createPlotlist())
 2. [Comparing Segmentations](https://github.com/vrrenske/BactMAP/wiki/Comparing_Segmentations)
-3. [Plotting Genealogy]()
+3. [Plotting Genealogy](Plotting-Genealogy)
