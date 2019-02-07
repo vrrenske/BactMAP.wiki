@@ -1,4 +1,3 @@
-
 *Upload and transform ObjectJ bounding box data.*
 
 ## Description
@@ -6,7 +5,7 @@
 ObjectJ detects a bounding box around each cell, which it uses to
 calculate spot localization, cell width and cell length along the medial
 axis. It is possible to save the bounding box points manually by
-defining them in the Columns section of the ObjectJ results. Here you
+defining them in the Columns section of the ObjectJ results. [Here](https://github.com/vrrenske/bactMAPdata/blob/master/objectJ_settings.ojj) you
 can download an ObjectJ Settings file where the bounding box columns are
 already created.
 
@@ -29,11 +28,11 @@ extr_ObjectJ( dataloc,
 
   - **boundingBoxX** The column names of the 11 X-coordinates of the
     bounding box of the cells. Put these columns in your ObjectJ
-    analysis manually or download the ObjectJ Settings here.
+    analysis manually or download the ObjectJ Settings [here](https://github.com/vrrenske/bactMAPdata/blob/master/objectJ_settings.ojj).
 
   - **boundingBoxY** The column names of the 11 Y-coordinates of the
     bounding box of the cells. Put these columns in your ObjectJ
-    analysis manually or download the ObjectJ Settings here.
+    analysis manually or download the ObjectJ Settings [here](https://github.com/vrrenske/bactMAPdata/blob/master/objectJ_settings.ojj).
 
   - **turn\_meshes** Default TRUE. When TRUE, the bounding boxes are all
     turned so the mid-point is at \[0,0\] while the length axis of the
