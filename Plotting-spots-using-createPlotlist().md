@@ -27,7 +27,7 @@ package devtools.
     #install.packages("devtools")
     
     #otherwise, immediately run:
-    devtools::install_github("vrrenske/shinyspots", dependencies=TRUE)
+    devtools::install_github("vrrenske/shinyspots")
     library(bactMAP)
 
 ## Data Upload
