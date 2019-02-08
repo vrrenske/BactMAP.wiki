@@ -1,5 +1,3 @@
-extr\_Original
-================
 
 *Convert original TIFF image stack used to gather spot and cell outline
 data.*
@@ -15,9 +13,9 @@ coordinates and the pixel value.
 ## Usage
 
 ``` r
-extr\_OriginalStack(picloc)
+extr_OriginalStack(picloc)
 
-extr\_OriginalCells(imdatframe, mesh)
+extr_OriginalCells(imdatframe, mesh)
 ```
 
 ## Arguments
