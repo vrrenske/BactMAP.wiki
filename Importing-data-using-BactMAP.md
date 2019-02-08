@@ -28,4 +28,4 @@ Uploading the raw tiff stacks can be useful for making kymographs or projections
 
 data type | function:
 --------- | --------------
-greyscale, single channel TIFF/TIF image or image stack | [extr_OriginalStack]()
+greyscale, single channel TIFF/TIF image or image stack | [extr_OriginalStack](extr_Original)
