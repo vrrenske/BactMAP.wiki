@@ -6,18 +6,18 @@ data.*
 
 ## Description
 
-*extr.OriginalStack()* converts the original TIFF stack used to gather
+*extr\_OriginalStack()* converts the original TIFF stack used to gather
 spot and cell outline data to a data frame containing the pixel x,y
 coordinates and the pixel value.
 
-*extr.OriginalCells()* is connecting the cells from a
+*extr\_OriginalCells()* is connecting the cells from a
 
 ## Usage
 
 ``` r
-extr.OriginalStack(picloc)
+extr\_OriginalStack(picloc)
 
-extr.OriginalCells(imdatframe, mesh)
+extr\_OriginalCells(imdatframe, mesh)
 ```
 
 ## Arguments
