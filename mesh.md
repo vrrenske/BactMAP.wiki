@@ -1,4 +1,4 @@
-The *mesh* dataframe is the main output of *extr*-functions extracting segmentation output. It describes the outlines of cells and their dimensions. Each row in the *mesh* dataframe represents one point of a cell outline of one given cell.
+The *mesh* dataframe is the main output of [*extr*-functions used to import segmentation output](https://github.com/vrrenske/BactMAP/wiki/Importing-data-using-BactMAP). It describes the outlines of cells and their dimensions. Each row in the *mesh* dataframe represents one point of a cell outline of one given cell.
 
 ## Format
 
