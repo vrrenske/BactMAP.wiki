@@ -1,0 +1,1 @@
+The cellList is a dataframe which reflects the original input data. In the case of a .CSV or .TXT input, it is mostly a direct copy of the data, when a matlab file or matlab files are imported, I tried to make one file with all variables included. The column names in cellList are originating from the segmentation or fluorescence detection program used.
