@@ -38,7 +38,7 @@ showCurrentPalettes()
 ## Value
 
 `addPalette()` and `showCurrentPalettes()` will print heatmap plots
-using the color palettes loaded into shinyspots. `addPalette()` also
+using the color palettes loaded into bactMAP. `addPalette()` also
 adds the manually entered color palette to the list of color palettes
 loaded into the bactMAP environment during the R session.
 
