@@ -1,3 +1,10 @@
+Allmost all of BactMAP's plotting functions use the [viridis color scale](https://cran.r-project.org/web/packages/viridis/vignettes/intro-to-viridis.html) for heatmaps. In addition, the createPlotlist() function also recognizes a set of palettes inspired by the [CUD colorblind-friendly palettes](http://jfly.iam.u-tokyo.ac.jp/color/). How to view these palettes or add one palette manually is shown below. For discrete color scales, it is often possible to define your own colors in BactMAP's plotting functions. 
+
+# Discrete color scales
+
+
+# Modify and view createPlotlist() palettes 
+
 *Manually add a heatmap palette and view the currently loaded palettes.*
 
 ## Description
@@ -56,12 +63,12 @@ For a comprehensive list of R color names, check
 ## Examples
 
 ``` r
-##Check the color palettes inside shinyspots
+##Check the color palettes 
 showCurrentPalettes()
 
 ##Pick three colors you like and put them in a list - in the order of lowest value - midpoint - highest value
 listofcolors <- list("orangered", "darkseagreen", "burlywood1")
 
-##Add to the color palettes inside shinyspots
+##Add to the color palettes for createPlotlist()
 addPalette(listofcolors, "MyBeautifulPalette")
 ```
