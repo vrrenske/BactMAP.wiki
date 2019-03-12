@@ -8,7 +8,10 @@ data.*
 spot and cell outline data to a data frame containing the pixel x,y
 coordinates and the pixel value.
 
-*extr\_OriginalCells()* is connecting the cells from a
+*extr\_OriginalCells()* is connecting the TIFF data to mesh outlines and 
+returning a data frame containing pixel values inside each cell. This 
+data frame can be used to produce kymographs (using [`bactKymo()'](Plots-using-TIFFs))
+or to make cell towers & movies (using ['plotCellsTime'](https://github.com/vrrenske/BactMAP/wiki/Vizualizing-Time-Lapses)).
 
 ## Usage
 
