@@ -21,15 +21,16 @@ added.
 
 ``` r
 plotRaw(tiffdata, 
-meshdata, 
-spotdata, 
-frameN = 1, 
-xrange, 
-yrange, 
-viridisoption = "inferno", 
-meshcolor = "white", 
-spotcolor = "yellow", 
-valuerange)
+        meshdata, 
+        spotdata, 
+        frameN = 1, 
+        xrange, 
+        yrange, 
+        viridisoption = "inferno", 
+        meshcolor = "white", 
+        spotcolor = "yellow", 
+        valuerange
+       )
 ```
 
 ## Arguments
