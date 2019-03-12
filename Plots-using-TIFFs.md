@@ -1,5 +1,5 @@
 The functions below use the original TIFF images (or stacks) imported
-into bactMAP using `extr_OriginalStack()` combined with cell outline
+into bactMAP using [`extr_OriginalStack()`](extr_Original) combined with cell outline
 data, spot data and/or object data. `plotRaw()` is primarily meant to
 explore the segmentation output, while `bactKymo()` can serve to quickly
 observe time-lapse data of single-cells or to make demographs of cells
