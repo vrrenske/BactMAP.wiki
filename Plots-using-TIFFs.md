@@ -119,7 +119,7 @@ However, this can be overwritten manually by adding a fill color scale
 to the plot.
 
 To make computing time shorter while playing with the settings, it is
-possible to first prepare the kymographs using `prepForKymo()`. This is
+possible to first prepare the kymographs using [`prepForKymo()`](prepforkymo). This is
 generally not necessary, but recommended when plotting single cell
 kymographs one by one.
 
@@ -171,7 +171,7 @@ bactKymo(originalCells,
     prepared so it is possible to plot kymographs. Sometimes, when you
     want to run `bactKymo()` multiple times on the same dataset, it can
     save time to prepare the dataset only once. For this you can use the
-    function `prepForKymo()` first and use the as the argument
+    function [`prepForKymo()`](#prepforkymo) first and use the as the argument
     `originalCells`, while setting `prep` to `FALSE`.
 
   - **percDiv** this will call for `perc_Division()` and bin the average
@@ -226,4 +226,37 @@ extractedcells <- extr_OriginalCells(TIFout, Mesh)
 #and the kymograph
 kymo <- bactKymo(extractedcells)
 ```
+# prepForKymo()
 
+*Prepare whole dataset for single cell kymographs*.
+
+## Description
+
+Extension from [`bactKymo`](#bactkymo), this function prepares a dataset for
+kymograph plotting. Recommended if you plan to plot a lot of kymographs
+from one dataset one by one; this will speed up the process. If you
+don’t plan to do this, use [`bactKymo`](#bactKymo)
+immediately.
+
+## Usage
+
+``` r
+prepForKymo(turnedCells, dimension = "length", bins = 25, sizeAV = FALSE)
+```
+
+## Arguments
+
+  - **turnedCells** Output from [`extr_OriginalCells`](extr_Original), which includes the
+    pixel values (of the fluorescence signal) in each cell.
+
+  - **dimension** Default = “length”, “width” is also possible. This
+    decides on which dimension the kymograph will be calculated.
+
+  - **bins** Default = 25. The amount of bins in which the average
+    fluorescence over length or width will be calculated.
+
+  - **sizeAV**  
+    When `sizeAV == TRUE`, the bins are placed along the y axis of the
+    plot according to cell size. This takes more computation time.
+
+  - **Value**A dataframe suitable for [`bactKymo()`](#bactkymo).
