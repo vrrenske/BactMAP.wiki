@@ -119,7 +119,7 @@ However, this can be overwritten manually by adding a fill color scale
 to the plot.
 
 To make computing time shorter while playing with the settings, it is
-possible to first prepare the kymographs using [`prepForKymo()`](prepforkymo). This is
+possible to first prepare the kymographs using [`prepForKymo()`](#prepforkymo). This is
 generally not necessary, but recommended when plotting single cell
 kymographs one by one.
 
