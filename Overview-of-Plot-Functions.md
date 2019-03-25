@@ -2,7 +2,7 @@
 
 In short, the included data visualization functions of BactMAP can be grouped in 3 categories: functions visualizing the fluorescence intensity values directly from uploaded microscopy images, functions for the visualization of subcellular localizations and functions specifically designed to visualize timelapse movies. Below you see an overview of all plotting functions. 
 
-![](https://github.com/vrrenske/BactMAP/blob/master/vignettes/supfigfunctions.jpg){width=100%}
+![](https://github.com/vrrenske/BactMAP/blob/master/vignettes/supfigfunctions.jpg)
 
 ### Plot the (raw) fluorescence
 
