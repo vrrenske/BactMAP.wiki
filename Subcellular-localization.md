@@ -1,5 +1,12 @@
-Subcellular localization
-================
+
+![](sup_localization.jpg)
+
+## Go to:
+
+1.  [createPlotlist](##createPlotlist)
+2.  [plotObjects](##plotObjects)
+3.  [plotOverlay](##plotOverlay)
+4.  [plotTrack](##plotTrack)
 
 ## createPlotlist
 
@@ -76,11 +83,10 @@ plotting](Plotting-spots-using-createPlotlist\(\)) for examples.
 
 These plotting functions were developed for:
 
-  - [Renske van Raaphorst, Morten Kjos and Jan-Willem Veening.
-    “Chromosome segregation drives division site selection in
-    Streptococcus pneumoniae.” Proceedings of the National Academy of
-    Sciences 114.29 (2017):
-    E5959-E5968.](\(https://www.pnas.org/content/early/2017/06/30/1620608114\))
+[Renske van Raaphorst, Morten Kjos and Jan-Willem Veening. “Chromosome
+segregation drives division site selection in Streptococcus pneumoniae.”
+Proceedings of the National Academy of Sciences 114.29 (2017):
+E5959-E5968.](\(https://www.pnas.org/content/early/2017/06/30/1620608114\))
 
 ### Examples
 
@@ -100,76 +106,7 @@ SMC_mesh <- extr_Morphometrics(SMC_morph)
 GFPlist <- createPlotlist(SMC_extrP$spotframe, SMC_mesh$mesh, groups=6,  colorpalette="GreenYellow", AllPlot=T)
 ```
 
-    ## Did not find cell data in spot dataset. Running spotsInBox to connect spots to meshes...
-
-    ## Calculating mean cell outlines..
-
-    ## Finished calculating mean cell outlines
-
-    ## Coordinate system already present. Adding new coordinate system, which will replace the existing one.
-    ## Coordinate system already present. Adding new coordinate system, which will replace the existing one.
-    ## Coordinate system already present. Adding new coordinate system, which will replace the existing one.
-    ## Coordinate system already present. Adding new coordinate system, which will replace the existing one.
-    ## Coordinate system already present. Adding new coordinate system, which will replace the existing one.
-    ## Coordinate system already present. Adding new coordinate system, which will replace the existing one.
-
-    ## Warning: Removed 1472 rows containing non-finite values (stat_density2d).
-
-    ## Warning: Removed 1472 rows containing non-finite values (stat_bin).
-    
-    ## Warning: Removed 1472 rows containing non-finite values (stat_bin).
-    
-    ## Warning: Removed 1472 rows containing non-finite values (stat_bin).
-
-    ## Warning: Removed 1401 rows containing non-finite values (stat_density2d).
-
-    ## Warning: Removed 1401 rows containing non-finite values (stat_bin).
-    
-    ## Warning: Removed 1401 rows containing non-finite values (stat_bin).
-    
-    ## Warning: Removed 1401 rows containing non-finite values (stat_bin).
-
-    ## Warning: Removed 1365 rows containing non-finite values (stat_density2d).
-
-    ## Warning: Removed 1365 rows containing non-finite values (stat_bin).
-    
-    ## Warning: Removed 1365 rows containing non-finite values (stat_bin).
-    
-    ## Warning: Removed 1365 rows containing non-finite values (stat_bin).
-
-    ## Warning: Removed 1357 rows containing non-finite values (stat_density2d).
-
-    ## Warning: Removed 1357 rows containing non-finite values (stat_bin).
-    
-    ## Warning: Removed 1357 rows containing non-finite values (stat_bin).
-    
-    ## Warning: Removed 1357 rows containing non-finite values (stat_bin).
-
-    ## Warning: Removed 1225 rows containing non-finite values (stat_density2d).
-
-    ## Warning: Removed 1225 rows containing non-finite values (stat_bin).
-    
-    ## Warning: Removed 1225 rows containing non-finite values (stat_bin).
-    
-    ## Warning: Removed 1225 rows containing non-finite values (stat_bin).
-
-    ## Warning: Removed 1218 rows containing non-finite values (stat_density2d).
-
-    ## Warning: Removed 1218 rows containing non-finite values (stat_bin).
-    
-    ## Warning: Removed 1218 rows containing non-finite values (stat_bin).
-    
-    ## Warning: Removed 1218 rows containing non-finite values (stat_bin).
-
-    ## Warning: Removed 8038 rows containing non-finite values (stat_density2d).
-
-    ## Warning: Removed 8038 rows containing non-finite values (stat_bin).
-    
-    ## Warning: Removed 8038 rows containing non-finite values (stat_bin).
-    
-    ## Warning: Removed 8038 rows containing non-finite values (stat_bin).
-
-    ## Done plotting.
+    ## ===========================================================================
 
 ``` r
 #have a look at the "plottotal" plot
@@ -180,179 +117,251 @@ plot(GFPlist$plottotal)
 
 ``` r
 #see summary:
-GFPlist$data_summary
+GFPlist$data_summary$Full_dataset
 ```
 
-    ## $Group_1
-    ## $Group_1$Total_amount_of_cells
-    ## [1] 1542
-    ## 
-    ## $Group_1$Spot_distance_from_midcell_length_axis
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ## -9.4595 -2.1479  0.6088  0.3088  2.8929  9.4375    1472 
-    ## 
-    ## $Group_1$Spot_distance_from_midcell_width_axis
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ## -6.9193 -2.7910 -0.7638 -0.5414  1.5569  7.2999    1472 
-    ## 
-    ## $Group_1$Cell_length
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   9.761  16.097  17.204  17.010  18.474  19.320    1472 
-    ## 
-    ## $Group_1$Cell_width
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   6.647  13.855  15.069  14.373  15.705  17.857    1472 
-    ## 
-    ## $Group_1$Distribution_spots_per_cell
-    ##    0    1    2    3    4 
-    ## 1472   59    7    3    1 
-    ## 
-    ## 
-    ## $Group_2
-    ## $Group_2$Total_amount_of_cells
-    ## [1] 1535
-    ## 
-    ## $Group_2$Spot_distance_from_midcell_length_axis
-    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max.     NA's 
-    ## -10.3012  -3.8606   0.4054   0.5350   5.2848  10.7055     1401 
-    ## 
-    ## $Group_2$Spot_distance_from_midcell_width_axis
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ## -7.6236 -3.4691 -1.0756 -0.7524  1.4620  7.9119    1401 
-    ## 
-    ## $Group_2$Cell_length
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   19.36   20.39   21.03   21.03   21.79   22.56    1401 
-    ## 
-    ## $Group_2$Cell_width
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   6.218  15.175  15.695  15.935  16.539  20.225    1401 
-    ## 
-    ## $Group_2$Distribution_spots_per_cell
-    ##    0    1    2    3    4    5 
-    ## 1401  118   13    1    1    1 
-    ## 
-    ## 
-    ## $Group_3
-    ## $Group_3$Total_amount_of_cells
-    ## [1] 1518
-    ## 
-    ## $Group_3$Spot_distance_from_midcell_length_axis
-    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max.     NA's 
-    ## -12.3748  -4.4813   0.4912   0.7362   6.0081  11.6765     1365 
-    ## 
-    ## $Group_3$Spot_distance_from_midcell_width_axis
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ## -8.6476 -3.5014 -0.8304 -0.5449  2.4447  8.6533    1365 
-    ## 
-    ## $Group_3$Cell_length
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   22.56   23.28   24.00   23.97   24.70   25.28    1365 
-    ## 
-    ## $Group_3$Cell_width
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   14.16   15.35   15.94   16.13   16.64   21.38    1365 
-    ## 
-    ## $Group_3$Distribution_spots_per_cell
-    ##    0    1    2    3    4    6 
-    ## 1365  125   22    2    3    1 
-    ## 
-    ## 
-    ## $Group_4
-    ## $Group_4$Total_amount_of_cells
-    ## [1] 1508
-    ## 
-    ## $Group_4$Spot_distance_from_midcell_length_axis
-    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max.     NA's 
-    ## -13.9484  -4.4043   0.5324   0.9191   7.3478  12.0084     1357 
-    ## 
-    ## $Group_4$Spot_distance_from_midcell_width_axis
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ## -7.6110 -3.1408 -0.2247 -0.2577  2.2670  7.4536    1357 
-    ## 
-    ## $Group_4$Cell_length
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   25.31   26.12   26.75   26.87   27.78   28.52    1357 
-    ## 
-    ## $Group_4$Cell_width
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   14.07   15.46   15.99   16.20   16.73   20.18    1357 
-    ## 
-    ## $Group_4$Distribution_spots_per_cell
-    ##    0    1    2    3    4 
-    ## 1357  113   30    5    3 
-    ## 
-    ## 
-    ## $Group_5
-    ## $Group_5$Total_amount_of_cells
-    ## [1] 1456
-    ## 
-    ## $Group_5$Spot_distance_from_midcell_length_axis
-    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max.     NA's 
-    ## -14.0512  -6.1080  -0.0574   0.8370   8.4747  15.4122     1225 
-    ## 
-    ## $Group_5$Spot_distance_from_midcell_width_axis
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ## -8.3041 -3.2241 -0.6227 -0.4899  1.9244  8.0767    1225 
-    ## 
-    ## $Group_5$Cell_length
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   28.56   29.27   30.29   30.47   31.67   32.94    1225 
-    ## 
-    ## $Group_5$Cell_width
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   13.10   15.25   15.79   16.01   16.41   23.87    1225 
-    ## 
-    ## $Group_5$Distribution_spots_per_cell
-    ##    0    1    2    3    4    5 
-    ## 1225  162   46   16    5    2 
-    ## 
-    ## 
-    ## $Group_6
-    ## $Group_6$Total_amount_of_cells
-    ## [1] 1451
-    ## 
-    ## $Group_6$Spot_distance_from_midcell_length_axis
-    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max.     NA's 
-    ## -20.2835  -8.5181  -2.3209  -0.4812   8.8586  18.8576     1218 
-    ## 
-    ## $Group_6$Spot_distance_from_midcell_width_axis
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ## -9.3215 -3.9276 -1.1387 -0.8861  2.0780  7.2465    1218 
-    ## 
-    ## $Group_6$Cell_length
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   32.97   34.42   36.27   37.32   39.03   61.47    1218 
-    ## 
-    ## $Group_6$Cell_width
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   13.84   15.57   16.10   16.49   16.90   22.80    1218 
-    ## 
-    ## $Group_6$Distribution_spots_per_cell
-    ##    0    1    2    3    4    5 
-    ## 1218  163   42   22    3    3 
-    ## 
-    ## 
-    ## $Full_dataset
-    ## $Full_dataset$Total_amount_of_cells
+    ## $Total_amount_of_cells
     ## [1] 9010
     ## 
-    ## $Full_dataset$Spot_distance_from_midcell_length_axis
+    ## $Spot_distance_from_midcell_length_axis
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
     ## -20.283  -5.714  -0.119   0.421   6.916  18.858    8038 
     ## 
-    ## $Full_dataset$Spot_distance_from_midcell_width_axis
+    ## $Spot_distance_from_midcell_width_axis
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
     ##  -9.322  -3.409  -0.787  -0.600   2.080   8.653    8038 
     ## 
-    ## $Full_dataset$Cell_length
+    ## $Cell_length
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
     ##   9.761  23.280  28.064  28.260  32.719  61.471    8038 
     ## 
-    ## $Full_dataset$Cell_width
+    ## $Cell_width
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
     ##   6.218  15.291  15.851  16.047  16.578  23.873    8038 
     ## 
-    ## $Full_dataset$Distribution_spots_per_cell
+    ## $Distribution_spots_per_cell
     ##    0    1    2    3    4    5    6 
     ## 8038  740  160   49   16    6    1
+
+## PlotObjects
+
+*Create plots similar to createPlotlist using intracellular object
+outlines instead of points.*
+
+### Description
+
+Plot projection of fluorescent objects inside cells in one or more cell
+groups based on cell length.
+
+### Usage
+
+``` r
+plotObjects(obdat,
+            meshdat,
+            groups = 1,
+            cellcolor = "black",
+            objectcolor = "green",
+            transparency = 0.1,
+            getdata = FALSE)
+```
+
+## Arguments
+
+| Argument       | Description                                                                                                                                                 |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `obdat`        | Object dataset `object_relative` as it is extracted using one of the [`extr_`-functions](Importing-data-using-BactMAP).                                     |
+| `meshdat`      | A [mesh](mesh) dataset as it is extracted using one of the [`extr_`-functions](Importing-data-using-BactMAP) (optional).                                    |
+| `groups`       | The amount of groups to devide the cell projections in (by cell length). Default = `1`.                                                                     |
+| `cellcolor`    | The color of the cells in the cell projections. Default = `"black"`.                                                                                        |
+| `objectcolor`  | The color of the objects in the projections. Default = `"green"`.                                                                                           |
+| `transparency` | The transparency of the objects and cells in the overlay. Default = `0.1`. When analyzing \~1000 cells, it is advised to set this number to \~0.02 or less. |
+| `getdata`      | When `getdata==TRUE`, the function returns a dataset with the grouped cells next to the plot. Default is set to `FALSE`.                                    |
+
+## Value
+
+A [ggplot](http://r4ds.had.co.nz/) of cell and object projections
+showing the relative localization of the intracellular objects, grouped
+by cell
+length.
+
+## Examples
+
+``` r
+#get objects & meshes from WT D39 cells stained with Van-FL, analyzed with oufti.
+
+library(bactMAP)
+
+VanFL <- system.file("extdata", "WT_obj.txt", package = "bactMAP")
+
+#extract data using extr_Oufti
+
+ex_VanFL <- extr_Oufti(VanFL, mag="100x_DVMolgen")
+
+#plot objects
+
+plotObjects(ex_VanFL$object_relative, ex_VanFL$mesh, groups=4, transparency=0.1)
+```
+
+![](Subcellular-localization_files/figure-gfm/unnamed-chunk-4-1.png)<!-- -->
+
+``` r
+#change colors/layout
+
+library(ggdark)
+library(ggplot2)
+plotObjects(ex_VanFL$object_relative, ex_VanFL$mesh, groups=4, transparency=0.1, cellcolor="grey40", objectcolor="magenta") + ggdark::dark_theme_minimal()
+```
+
+![](Subcellular-localization_files/figure-gfm/unnamed-chunk-4-2.png)<!-- -->
+
+## PlotOverlay
+
+*Display spot- and/or object-localization of different color channels
+and/or experimental conditions in one plot.*
+
+### Usage
+
+``` r
+plotOverlay(meshdata,
+            spotdata,
+            objectdata,
+            by = "both",
+            type = "all",
+            quantiles = 1,
+            quantiles_by = "max.length",
+            mag,
+            objectcolor = c("#E69F00", "#56B4E9", "#009E73", "#F0E442"),
+            spotcolor = c("#0072B2", "#D55E00", "#CC79A7", "000000"),
+            histogram_outline = NA,
+            his_scales = "free")
+```
+
+### Arguments
+
+| Argument                       | Description                                                                                                                                                                                                                         |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `meshdata`                     | A mesh dataframe generated by combining dataframes with the function combineDataframes. Optional.                                                                                                                                   |
+| `spotdata`                     | A spot dataframe generated by combining dataframes with the function combineDataframes. Optional.                                                                                                                                   |
+| `objectdata`                   | A object dataframe generated by combining dataframes with the function combineDataframes. Optional.                                                                                                                                 |
+| `by`                           | Either `"both"`, `"channel"` or `"condition"`, indicating which variables are to be plotted.                                                                                                                                        |
+| `type`                         | The type of output plot. Options are: `"histogram"`, `"length"`, `"width"`, `"projection"` or `"all"`. Examples of each plot are given below.                                                                                       |
+| `quantiles` and `quantiles_by` | When `"projection"` or `"all"` is chosen, the cells can be split into groups by `quantiles_by`: one of the other columns existing in each dataset (default = `max.length`). Default for `quantiles` = `1`, so no grouping.          |
+| `mag`                          | magnification convertion factor, needed when cell values are not yet converted to microns. See `[getPixels2um](Pixels2um)`.                                                                                                         |
+| `objectcolor`                  | Indicates the color(s) of the objects (if included). Default colorset is a range of 4 colors (`"#E69F00", "#56B4E9", "#009E73", "#F0E442"`).                                                                                        |
+| `spotcolor`                    | Indicates the color(s) of the spot data (if included). Default colorset is a range of 4 colors (`"#0072B2", "#D55E00", "#CC79A7", "000000"`).                                                                                       |
+| `histogram_outline`            | By default, the histograms displayed have no outlines. Indicate a hex value or a colorname to change this.                                                                                                                          |
+| `his_scales`                   | Inherited from `ggplot2::geom_facet_grid()`: when cells are grouped into different groups, by default, the histograms y-axis is scaled free per group. Setting`his_scales` to`"fixed"` will make the scale the same for each group. |
+
+### Value
+
+A plot or a list of
+plots:
+
+| Value        | Description                                                                                                                                               |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `histogram`  | Histogram plot of the localization distribution, if quantiles are set, grouped by `by_quantiles.`                                                         |
+| `length`     | Dotplot showing the localization of the spots and/or objects on the cell’s length axis on the y-axis, and the cells ordered by cell length on the x-axis. |
+| `width`      | Dotplot showing the localization of the spots and/or objects on the cell’s width axis on the y-axis, and the cells ordered by cell length on the x-axis.  |
+| `projection` | Cell projections showing the relative object localization, spot localization and cell shape; if quantiles are set, grouped by `by_quantiles.`             |
+
+### Examples
+
+``` r
+##get data from BactMAP package
+#condition one: wild type
+WT <- system.file("extdata", "WT_obj.txt", package = "bactMAP")
+#condition 2: dmapZ
+DM <- system.file("extdata", "DmapZ_obj.txt", package="bactMAP")
+
+WT_extr <- extr_Oufti(WT, mag="100x_DVMolgen")
+DM_extr <- extr_Oufti(DM, mag="100x_DVMolgen")
+
+comboMesh <- combineDataframes(list(WT_extr$mesh, DM_extr$mesh), listofconditions=list("WildType", "DeltaMapZ"))
+comboObjects <- combineDataframes(list(WT_extr$object_relative, DM_extr$object_relative), listofconditions=list("WildType", "DeltaMapZ"))
+
+plotOverlay(meshdata=comboMesh$finalframe,
+            objectdata=comboObjects$finalframe,
+            by="condition",
+            quantiles=4,
+            type="projection")
+```
+
+    ## [1] "M"
+    ## [1] "O"
+    ## [1] "CON"
+
+![](Subcellular-localization_files/figure-gfm/unnamed-chunk-6-1.png)<!-- -->
+
+## plotTracks
+
+*Plot tracked spots and/or objects over time in 1 or 2 dimensions.*
+
+### Usage
+
+``` r
+plotTracks( meshdata,
+            spotdata,
+            objectdata,
+            tracks = TRUE,
+            ignore_singles = FALSE,
+            movie = "none",
+            timepalette_lines = "viridis",
+            timepalette_fill = "magma",
+            dimension = c("length", "width"),
+            turn_cells = TRUE,
+            mag,
+            cell = "all",
+            transparency = 0.2
+            )
+```
+
+### Arguments
+
+| Argument            | Description                                                                                                                                                                                                                                                                                                                              |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `meshdata`          | A [mesh](mesh) dataframe containing cell outlines.                                                                                                                                                                                                                                                                                       |
+| `spotdata`          | A [spot](spots) dataframe containing spot localizations.                                                                                                                                                                                                                                                                                 |
+| `objectdata`        | A [object](object) dataframe containing fluorescent object outlines.                                                                                                                                                                                                                                                                     |
+| `tracks`            | When `tracks` == `TRUE`, the track of individual spots over time will be shown. When `tracks` == `FALSE`, only the spots will be shown.                                                                                                                                                                                                  |
+| `ignore_singles`    | When `ignore_singles` == `FALSE`, all detected spots will be shown. When `ignore_singles` ==`TRUE`, only those spots will be shown which are tracked over time.                                                                                                                                                                          |
+| `movie`             | When `movie`==`"none"` (default), the output will be a static plot. When `movie` == `"gganimate"`, [gganimate](https://github.com/thomasp85/gganimate) (version =\> 1.0.3) will be used to make a GIF animation. Finally, when `movie` = `"plotly"`, [plotly](htpps://plot.ly) will be used to make an interactive HTML-based animation. |
+| `timepalette_lines` | A [viridis](https://cran.r-project.org/web/packages/viridis/vignettes/intro-to-viridis.html) palette for both the spots & tracks as the outlines of the meshes, where color indicates the time in frames. Default = “viridis”.                                                                                                           |
+| `timepalette_fill`  | A [viridis](https://cran.r-project.org/web/packages/viridis/vignettes/intro-to-viridis.html) palette for the fill of the objects, where color indicates the time in frames. Default = `"magma"`.                                                                                                                                         |
+| `dimension`         | Either `"length"`, `"width"`, or `c("length", "width")`(default). Indicates the dimensions which will be plotted next to time (frames).                                                                                                                                                                                                  |
+| `turn_cells`        | When cell projections are plotted (both cell length & width), it is possible to plot cells with their original x/y coordinates, or turn them so their length axis is parallel to the x-axis with mid-cell at 0. When plotting only one cell dimension, this command is ignored and cells are turned by default.                          |
+| `mag`               | The magnification converter (see [pixels2um](Pixels2um)).                                                                                                                                                                                                                                                                                |
+| `cell`              | The cell number or numbers as a numeric vector (e.g. `c(1,2,10)`), or (default) `"all"`. When more then one cell are indicated, the function returns a plot faceted by cell number.                                                                                                                                                      |
+| `transparency`      | Transparency of both the objects as the cell polygons. The cell polygons are set to be 5 times more transparent than the object polygons.                                                                                                                                                                                                |
+
+### Value
+
+A plot or a faceted plot of the trajectory of the cell shape,
+fluorescent spots and/or the localization of detected fluorescent
+objects in the cell over time. The plots can either by location on the
+length-axis over time, location on the width-axis over time, or x/y
+location and shape over time.
+
+### Examples
+
+``` r
+  ##Get example data from bactMAP package
+
+  ##tracked FtsZ
+  FtsZ <- bactMAP::FtsZ_tracks
+
+  ##and corresponding meshes
+  meshes <- bactMAP::DnaX_mesh
+
+  #plot FtsZ on length axis/time
+  plotTracks(meshdata=meshes, spotdata=FtsZ_tracks, dimension="length", mag="100x_DVMolgen", tracks=TRUE, cell=4)
+```
+
+![](Subcellular-localization_files/figure-gfm/unnamed-chunk-8-1.png)<!-- -->
+
+``` r
+  #or plot FtsZ over both length/width axis
+  
+  plotTracks(meshdata=meshes, spotdata=FtsZ_tracks, dimension=c("length","width"), mag="100x_DVMolgen", tracks=TRUE, cell=4)
+```
+
+![](Subcellular-localization_files/figure-gfm/unnamed-chunk-8-2.png)<!-- -->
