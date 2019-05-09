@@ -24,6 +24,7 @@
 2. [Color Palettes](https://github.com/vrrenske/BactMAP/wiki/Color-Palettes)
 3. [Pixel-micron conversion](https://github.com/vrrenske/BactMAP/wiki/Pixels2um)
 4. [Combining data](https://github.com/vrrenske/BactMAP/wiki/Combining-Dataframes)
+4. [Micron](https://github.com/vrrenske/BactMAP/wiki/micron)
 ---------------------
 ### Examples
 1. [Plotting Spot Localization](https://github.com/vrrenske/BactMAP/wiki/Plotting-spots-using-createPlotlist())

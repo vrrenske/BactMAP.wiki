@@ -1,3 +1,7 @@
+
+!()[sup_raw.jpg]
+
+
 The functions below use the original TIFF images (or stacks) imported
 into bactMAP using [`extr_OriginalStack()`](extr_Original) combined with cell outline
 data, spot data and/or object data. [plotRaw()](#plotraw) is primarily meant to
@@ -259,4 +263,9 @@ prepForKymo(turnedCells, dimension = "length", bins = 25, sizeAV = FALSE)
     When `sizeAV == TRUE`, the bins are placed along the y axis of the
     plot according to cell size. This takes more computation time.
 
-  - **Value**A dataframe suitable for [`bactKymo()`](#bactkymo).
+  - **Value** A dataframe suitable for [`bactKymo()`](#bactkymo).
+  
+## Value
+
+A dataframe which can be used as input for [bactKymo](#bactkymo).
+
