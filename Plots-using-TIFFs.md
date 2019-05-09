@@ -1,5 +1,5 @@
 
-<img src= "https://github.com/vrrenske/BactMAP/wiki/sup_raw.jpg"/ width="300">
+<img src= "https://github.com/vrrenske/BactMAP/wiki/sup_raw.jpg" width="300">
 
 
 The functions below use the original TIFF images (or stacks) imported
