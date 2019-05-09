@@ -1,6 +1,4 @@
 
-# Micron
-
 *Get back the unicode character for the micro-sign + m (micron).*
 
 ## Description
