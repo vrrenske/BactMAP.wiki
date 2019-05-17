@@ -187,6 +187,8 @@ bactKymo(originalCells,
     cells, the highest 2.5 percent of the intensity values are removed
     from the demograph. set the cutoff to 1 to not remove anything, or
     put it lower to remove more values.
+    
+  - **mag** magnification converter (see [`Pixels2um`](Pixels2um))
 
 ## Details
 
