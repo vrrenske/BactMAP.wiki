@@ -48,7 +48,7 @@ plotCellsTime(bactMAP::TurnedCell4, updown=F, viridisoption="inferno", minf=1, m
 
     ## [[1]]
 
-![](visualizing-timelapses_files/figure-gfm/unnamed-chunk-2-1.png)<!-- -->
+![](time-lapse-analysis_files/figure-gfm/unnamed-chunk-2-1.png)<!-- -->
 
 ``` r
 #or to create an animation:
@@ -140,7 +140,7 @@ percD <- perc_Division(bactMAP::FtsZ_tracks)
 percD$plot_avgrowth
 ```
 
-![](visualizing-timelapses/figure-gfm/unnamed-chunk-5-1.png)<!-- -->
+![](time-lapse-analysis_files/figure-gfm/unnamed-chunk-5-1.png)<!-- -->
 
 ## plotTreeBasic
 
@@ -229,4 +229,4 @@ plotTreeBasic(myTreeData, myFluoData) +
   coord_flip()
 ```
 
-![](visualizing-timelapses/figure-gfm/unnamed-chunk-8-1.png)<!-- -->
+![](time-lapse-analysis_files/figure-gfm/unnamed-chunk-8-1.png)<!-- -->

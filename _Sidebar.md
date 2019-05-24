@@ -17,7 +17,7 @@
 1. [Overview](https://github.com/vrrenske/BactMAP/wiki/Overview-of-Plot-Functions)
 2. [Using TIFFs](https://github.com/vrrenske/BactMAP/wiki/Plots-using-TIFFs)
 3. [Localization](https://github.com/vrrenske/BactMAP/wiki/Subcellular-localization)
-4. [Timelapse](https://github.com/vrrenske/BactMAP/wiki/Visualizing-Timelapses)
+4. [Timelapse](https://github.com/vrrenske/BactMAP/wiki/Time-Lapse-Analysis)
 -----------------
 ### Utilities
 1. [Saving Data](https://github.com/vrrenske/BactMAP/wiki/Saving-Data)
