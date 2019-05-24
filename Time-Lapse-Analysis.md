@@ -48,7 +48,7 @@ plotCellsTime(bactMAP::TurnedCell4, updown=F, viridisoption="inferno", minf=1, m
 
     ## [[1]]
 
-![](time-lapse-analysis_files/figure-gfm/unnamed-chunk-2-1.png)<!-- -->
+![](Time-Lapse-Analysis_files/figure-gfm/unnamed-chunk-2-1.png)<!-- -->
 
 ``` r
 #or to create an animation:
@@ -140,7 +140,7 @@ percD <- perc_Division(bactMAP::FtsZ_tracks)
 percD$plot_avgrowth
 ```
 
-![](time-lapse-analysis_files/figure-gfm/unnamed-chunk-5-1.png)<!-- -->
+![](Time-Lapse-Analysis_files/figure-gfm/unnamed-chunk-5-1.png)<!-- -->
 
 ## plotTreeBasic
 
@@ -176,7 +176,7 @@ plotTreeBasic(phylo,
 
 ### Arguments
 
-| Argument      | Description                                                                                                                                                                                                                                                                                  |
+| Argument       | Description                                                                                                                                                                                                                                                                                  |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `phylo`        | The `$generation_lists` output of [extr\_SuperSegger](extr_SuperSeggerCells-and-extr_SuperSeggerClist) or [extr\_Oufti](extr_Oufti).                                                                                                                                                         |
 | `extradata`    | Data connected to the `$generation_lists`: `$generation_dataframes`. When this is added, the output of the plot looks the same, but it is possible to add layers to the plots with cell information using the ggtree-commands. See the [tutorials](Plotting-Genealogy) for more information. |
@@ -229,4 +229,4 @@ plotTreeBasic(myTreeData, myFluoData) +
   coord_flip()
 ```
 
-![](time-lapse-analysis_files/figure-gfm/unnamed-chunk-8-1.png)<!-- -->
+![](Time-Lapse-Analysis_files/figure-gfm/unnamed-chunk-8-1.png)<!-- -->
