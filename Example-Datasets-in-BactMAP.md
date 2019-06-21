@@ -5,7 +5,7 @@ Example Datasets in BactMAP
 functions of BactMAP, I included two example datasets inside the R
 package. These sets are the [`ssbB-set`](#the-ssbb-set)(kindly donated
 by my colleague [Arnau](http://orcid.org/0000-0002-0829-511X)) and the
-[`dnaX/ftsZ-set`](#the-dnax/ftsz-set). Below you can find the
+[`dnaX/ftsZ-set`](#the-dnaxftsz-set). Below you can find the
 documentation of the dataframes:*
 
 # The ssbB-set
@@ -196,10 +196,15 @@ DnaX & FtsZ filaments separately. I also saved the output of
 [`extr_OriginalCells()`](https://github.com/vrrenske/BactMAP/wiki/extr_Original)
 of the TIFF data of the FtsZ channel combined with the cell meshes of
 cell 4. If you want to play with the original data (TIFF files, Oufti
-and ISBatch output), go to
-[Time-Lapse-of-DnaX-and-FtsZ-in-the-pneumococcus](Time-Lapse-of-DnaX-and-FtsZ-in-the-pneumococcus).
+and ISBatch output), click
+[here](Time-Lapse-of-DnaX-and-FtsZ-in-the-pneumococcus). If you want to
+see the data in action, go to the [tutorial on time-lapse
+data](Time-Lapse-Analysis).
 
 ## DnaX\_mesh
+
+**Cell meshes, retreived by importing Oufti segmentation output in
+BactMAP using [`extr_Oufti()`](extr_Oufti).**
 
 ### Usage
 
@@ -292,6 +297,10 @@ summary(bactMAP::DnaX_mesh)
 
 ## DnaX\_tracks & FtsZ\_tracks
 
+**Spot trajectories of DnaX and FtsZ filaments in a time-lapse,
+retrieved by importing ISBatch output using
+[`extr_ISBatch()`](extr_ISBatch).**
+
 ### Usage
 
 ``` r
@@ -381,6 +390,12 @@ summary(bactMAP::FtsZ_tracks)
     ##  Max.   :45.96   Max.   :93.0      Max.   :15.9850
 
 ## TurnedCell4
+
+**Pixel values of FtsZ intensities per cell, retrieved by importing the
+FtsZ channel TIFF stack using [`extr_OriginalStack()`](extr_Original),
+and then using the output and `DnaX_mesh` to connect the pixels to the
+meshes with [`extr_OriginalCells()`](extr_Original). Only cell number 4
+is included in this dataframe.**
 
 ### Usage
 

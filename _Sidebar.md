@@ -31,10 +31,11 @@
 1. [Example Datasets](Example-Datasets-in-bactMAP)
 2. [Origin Localization](Origin-Localization-in-three-Gram-Positive-Bacteria)
 3. [Time-Lapse of DnaX and FtsZ](Time-Lapse-of-DnaX-and-FtsZ-in-the-pneumococcus)
-4. [Comparing Segmentations #1](Comparing-Segmentations-1:-Staphylococcus-aureus)
-5. [Comparing Segmentations #2](Comparing-Segmentations-2:-Streptococcus-pneumoniae)
+4. [Comparing Segmentations 1](Comparing-Segmentations-1:-Staphylococcus-aureus)
+5. [Comparing Segmentations 2](Comparing-Segmentations-2:-Streptococcus-pneumoniae)
 
 ### Tutorials
 1. [Plotting Spot Localization](https://github.com/vrrenske/BactMAP/wiki/Plotting-spot-localization-using-createPlotlist())
-2. [Comparing Segmentations](https://github.com/vrrenske/BactMAP/wiki/Comparing_Segmentations)
-3. [Plotting Genealogy](Plotting-Genealogy)
+2. [Time-Lapse Analysis](Time-Lapse-Analysis)
+3. [Comparing Segmentations](https://github.com/vrrenske/BactMAP/wiki/Comparing_Segmentations)
+4. [Plotting Genealogy](Plotting-Genealogy)
