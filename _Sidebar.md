@@ -6,15 +6,15 @@
 2. [Import Data](https://github.com/vrrenske/BactMAP/wiki/Importing-data-using-BactMAP)
 ------------------
 ### Data Structure
-1. [Mesh](https://github.com/vrrenske/BactMAP/wiki/mesh)
-2. [Spots](https://github.com/vrrenske/BactMAP/wiki/spots)
-3. [Objects](https://github.com/vrrenske/BactMAP/wiki/objects)
-4. [Raw Image](https://github.com/vrrenske/BactMAP/wiki/raw-images)
-5. [Phylogeny](https://github.com/vrrenske/BactMAP/wiki/phylogeny)
-6. [cellList](https://github.com/vrrenske/BactMAP/wiki/cellList)
+1. [Mesh](mesh)
+2. [Spots](spots)
+3. [Objects](objects)
+4. [Raw Image](raw-images)
+5. [Phylogeny](phylogeny)
+6. [cellList](cellList)
 ------------------
 ### Plotting
-1. [Overview](https://github.com/vrrenske/BactMAP/wiki/Overview-of-Plot-Functions)
+1. [Overview](Overview-of-Plot-Functions)
 2. [Using TIFFs](https://github.com/vrrenske/BactMAP/wiki/Plots-using-TIFFs)
 3. [Localization](https://github.com/vrrenske/BactMAP/wiki/Subcellular-localization)
 4. [Timelapse](https://github.com/vrrenske/BactMAP/wiki/Time-Lapse-Analysis)
@@ -27,7 +27,14 @@
 5. [Spots/Objects in Box](https://github.com/vrrenske/BactMAP/wiki/Connecting-Spots-and-Objects-to-Cells)
 6. [Micron](https://github.com/vrrenske/BactMAP/wiki/micron)
 ---------------------
-### Examples
+### Datasets
+1. [Example Datasets](Example-Datasets-in-bactMAP)
+2. [Origin Localization](Origin-Localization-in-three-Gram-Positive-Bacteria)
+3. [Time-Lapse of DnaX and FtsZ](Time-Lapse-of-DnaX-and-FtsZ-in-the-pneumococcus)
+4. [Comparing Segmentations #1](Comparing-Segmentations-1:-Staphylococcus-aureus)
+5. [Comparing Segmentations #2](Comparing-Segmentations-2:-Streptococcus-pneumoniae)
+
+### Tutorials
 1. [Plotting Spot Localization](https://github.com/vrrenske/BactMAP/wiki/Plotting-spot-localization-using-createPlotlist())
 2. [Comparing Segmentations](https://github.com/vrrenske/BactMAP/wiki/Comparing_Segmentations)
 3. [Plotting Genealogy](Plotting-Genealogy)

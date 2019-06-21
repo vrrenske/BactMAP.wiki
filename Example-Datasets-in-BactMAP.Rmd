@@ -1,0 +1,250 @@
+---
+title: "Example Datasets in BactMAP"
+output: github_document
+---
+
+*For beginning users to be able to play around with the plotting functions of BactMAP, I included two example datasets inside the R package. These sets are the [`ssbB-set`](#the-ssbb-set)(kindly donated by my colleague [Arnau](http://orcid.org/0000-0002-0829-511X)) and the [`dnaX/ftsZ-set`](#the-dnax/ftsz-set). Below you can find the documentation of the dataframes:*
+
+# The ssbB-set
+
+## Description
+
+Dataset retrieved from movie previously published in Moreno-Gamez *et al.*, 2017 ([pubMED](https://www.nature.com/articles/s41467-017-00903-y)). Competence is induced with CSP, leading to expression of *ssbB-GFP*. The timing between cells differs slightly. I used [SuperSegger](https://github.com/wiggins-lab/SuperSegger/wiki) to track the cells in the original movie. After this, I used BactMAP to extract the [phylogeny](data). See the [tutorial on genealogy](Plotting-Genealogy) to see the `ssbB-set` in action.
+
+## ssbB_meanfluo
+
+### Usage
+
+```{r, eval=FALSE}
+bactMAP::ssbB_meanfluo
+```
+
+### Format
+
+A data frame with the following columns:
+
+Column Name | Description
+----------- | -----------
+`node` | the number of the node in the genealogy tree
+`birth` | birthframe of this cell
+`cell` | cell identifier. unique per frame.
+`death` | death frame (or frame the cell divides) of this cell
+`edgelength` | the time (in frames) of the cell division
+`fluorsum` | the sum of the total fluorescence inside the cell. inherited from SuperSegger (`'fluor sum'`, see the [SuperSegger Wiki](https://github.com/wiggins-lab/SuperSegger/wiki)
+`fluormean` | the mean of the total fluorescence inside the cell. inherited from SuperSegger (`'fluor mean'`, see the [SuperSegger Wiki](https://github.com/wiggins-lab/SuperSegger/wiki)
+`fluorsum_D` | the sum of the fluorescence at cell division . inherited from SuperSegger (`'fluor sum death'`, see the [SuperSegger Wiki](https://github.com/wiggins-lab/SuperSegger/wiki) for more information)
+`fluormean_D` | the mean of the total fluorescence at cell division. inherited from SuperSegger (`'fluor mean death'`, see the [SuperSegger Wiki](https://github.com/wiggins-lab/SuperSegger/wiki)
+`parent` | the node of the parent of this cell
+`child1` | the cell number of the daughter cell of this cell
+`child2` | the cell number of the other daughter cell of this cell
+`root` | the root of the genealogy tree. by default, this is 0.
+`nodelabel` | the cell number corresponding to the node
+
+### Source
+
+Moreno-Gámez, Stefany, *et al.* "Quorum sensing integrates environmental cues, cell density and cell history to control bacterial competence." Nature communications 8.1 (2017): 854.
+
+### Example
+
+```{r}
+summary(bactMAP::ssbB_meanfluo)
+```
+
+## ssbB_phylos
+
+### Usage
+
+```{r, eval=F}
+bactMAP::ssbB_phylos
+```
+
+### Format
+
+A [`phylo`](https://cran.r-project.org/web/packages/ape/ape.pdf) object containing the genealogy information of this timelapse movie: phylogenetic tree with 103 tips and 95 internal nodes.
+
+### Source
+
+Moreno-Gámez, Stefany, *et al.* "Quorum sensing integrates environmental cues, cell density and cell history to control bacterial competence." Nature communications 8.1 (2017): 854.
+
+### Example
+
+```{r}
+
+summary(bactMAP::ssbB_phylos)
+
+```
+
+## ssbB_network
+
+### Usage
+
+```{r, eval=F}
+bactMAP::ssbB_network
+```
+
+### Format
+
+[`iGRAPH`](https://igraph.org/redirect.html) network dataset containing the same information as `ssbB_phylos` & `ssbB_meanfluo` together
+
+### Source
+
+Moreno-Gámez, Stefany, *et al*. "Quorum sensing integrates environmental cues, cell density and cell history to control bacterial competence." Nature communications 8.1 (2017): 854.
+
+### Examples
+
+```{r} 
+
+#requires("igraph")
+
+library(igraph)
+
+summary(bactMAP::ssbB_network)
+
+plot(bactMAP::ssbB_network)
+
+```
+
+
+# The DnaX/FtsZ-set
+
+## Description
+
+This short timelapse movie was taken for [van Raaphorst, Kjos & Veening, 2017](https://www.pnas.org/content/early/2017/06/30/1620608114). I recently re-analyzed this dataset and saved the cell meshes, tracked DnaX & FtsZ filaments separately. I also saved the output of [`extr_OriginalCells()`](https://github.com/vrrenske/BactMAP/wiki/extr_Original) of the TIFF data of the FtsZ channel combined with the cell meshes of cell 4. If you want to play with the original data (TIFF files, Oufti and ISBatch output), go to [Time-Lapse-of-DnaX-and-FtsZ-in-the-pneumococcus](Time-Lapse-of-DnaX-and-FtsZ-in-the-pneumococcus).
+
+
+## DnaX_mesh
+
+### Usage
+
+```{r, eval=F}
+
+bactMAP::DnaX_mesh
+
+```
+
+### Format
+
+A data frame with the following columns:
+
+Column Name | Description
+----------- | -----------
+`X` | x-coordinate of cell outline point (pixels)
+`Y` | y-coordinate of cell outline point (pixels)
+`cell` | cell identifier. unique per frame.
+`frame` | frame identifier. in this case, an image was taken every 20 seconds, so 1 frame corresponds to 20s.
+`num` | number indicating the order of cell outline points (useful for plotting polygons)
+`max.width` | maximum cell width in pixels
+`length` | the point of cell length from pole 0
+`steplength` | the distance (over the length axis) of this cell outline point from the previous cell outline point
+`max.length` | the maximum cell length of the given cell
+`xy` | indicates whether it's the right or the left side of the cell (inherited from oufti)
+`area` | cell area in pixels^2
+`angle` | the angle of the cells length axis to the horizontal line of the image.
+``Xmid` | the mid-point (pixel x-coordinate) of the cell
+`Ymid`` | the mid-point (pixel y-coordinate) of the cell
+`X_rot` | the x-coordinate of the cell outline point (in pixels) when the cell length axis is horizontal, with mid-cell at (0,0)
+`Y_rot` | the y-coordinate of the cell outline point (in pixels) when the cell length axis is horizontal, with mid-cell at (0,0)
+`max_um` | the maximum cell length in micron
+`maxwum` | the maximum cell width in micron
+`Xrotum` | the x-coordinate of the cell outline point (in micron) when the cell length axis is horizontal, with mid-cell at (0,0)
+`Yrotum` | the y-coordinate of the cell outline point (in micron) when the cell lenth axis is horizontal, with mid-cell at (0,0)
+
+### Source
+
+van Raaphorst, Renske, Morten Kjos, and Jan-Willem Veening. "Chromosome segregation drives division site selection in Streptococcus pneumoniae." Proceedings of the National Academy of Sciences 114.29 (2017): E5959-E5968.
+
+### Example
+
+```{r}
+
+summary(bactMAP::DnaX_mesh)
+
+```
+
+## DnaX_tracks & FtsZ_tracks
+
+### Usage
+
+```{r,eval=F}
+
+bactMAP::DnaX_tracks
+
+bactMAP::FtsZ_tracks
+
+```
+
+### Format
+
+Both DnaX_tracks & FtsZ_tracks are data frames with the following columns:
+
+Column Name | Description
+----------- | -----------
+`x`| x-coordinate of detected DnaX/FtsZ spot
+`y` | y-coordinate of detected DnaX/FtsZ spot
+`cell` | cell identifier. unique per frame.
+`frame` | frame identifier. in this case, an image was taken every 20 seconds, so 1 frame corresponds to 20s.
+`max.width` | maximum cell width in pixels
+`max.length` | the maximum cell length of the given cell
+`l `| relative localization of DnaX on the length axis of the cell.
+`d` | relative localization of DnaX on the width axis (diameter) of the cell
+`trajectory` | identifier of the DnaX track
+`trajectory_length` | the time (in frames) the trajectory could be followed
+`displacement_sq` | the displacement of the molecule (in pixels, as calculated by [`ISBatch`](http://singlemolecule.github.io/iSBatch/))
+
+### Source
+
+van Raaphorst, Renske, Morten Kjos, and Jan-Willem Veening. "Chromosome segregation drives division site selection in Streptococcus pneumoniae." Proceedings of the National Academy of Sciences 114.29 (2017): E5959-E5968.
+
+### Examples
+
+```{r}
+
+summary(bactMAP::DnaX_tracks)
+
+summary(bactMAP::FtsZ_tracks)
+
+```
+
+## TurnedCell4
+
+### Usage
+
+```{r, eval=F}
+
+bactMAP::TurnedCell4
+
+```
+
+### Format
+
+A data frame with the following columns:
+
+Column Name | Description
+----------- | -----------
+`x` |x-coordinate of the pixel
+`y` | y-coordinate of the pixel
+`cell` | cell identifier. unique per frame.
+`frame` | frame identifier. in this case, an image was taken every 20 seconds, so 1 frame corresponds to 20s.
+`max.width` | maximum cell width in pixels
+`max.length` | the maximum cell length of the given cell
+`pointN` | number of specific pixel. unique per cell and frame
+`values` | intensity of the pixel
+`X_rot `| pixel x coordinate when the cell is turned so that the length axis is horizontal and mid-cell is at 0,0.
+`Y_rot` | pixel y coordinate when the cell is turned so that the length axis is horizontal and mid-cell is at 0,0.
+`xt `| the point marking one corner of the square pixel (x-coordinate)
+`yt `| the point marking one corner of the square pixel (y-coordinate)
+`area` | the cell area (pixel squared)
+
+### Source
+
+van Raaphorst, Renske, Morten Kjos, and Jan-Willem Veening. "Chromosome segregation drives division site selection in Streptococcus pneumoniae." Proceedings of the National Academy of Sciences 114.29 (2017): E5959-E5968.
+
+### Example
+
+```{r}
+
+bactMAP::bactKymo(bactMAP::TurnedCell4, timeD=TRUE, sizeAV=TRUE, mag="100x_DVMolgen")
+
+```
+
+
