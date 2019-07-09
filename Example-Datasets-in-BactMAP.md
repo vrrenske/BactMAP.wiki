@@ -4,9 +4,9 @@ Example Datasets in BactMAP
 *For beginning users to be able to play around with the plotting
 functions of BactMAP, I included two example datasets inside the R
 package. These sets are the [`ssbB-set`](#the-ssbb-set)(kindly donated
-by my colleague [Arnau](http://orcid.org/0000-0002-0829-511X)) and the
-[`dnaX/ftsZ-set`](#the-dnaxftsz-set). Below you can find the
-documentation of the dataframes:*
+by my colleague [Arnau](http://orcid.org/0000-0002-0829-511X)), the
+[`dnaX/ftsZ-set`](#the-dnaxftsz-set) and the [‘Van-FL
+dataset’](#the-Van-FL-dataset). Below you can find the documentation:*
 
 # The ssbB-set
 
@@ -441,3 +441,183 @@ bactMAP::bactKymo(bactMAP::TurnedCell4, timeD=TRUE, sizeAV=TRUE, mag="100x_DVMol
     ## [[1]]
 
 ![](Example-Datasets-in-BactMAP_files/figure-gfm/unnamed-chunk-12-1.png)<!-- -->
+
+# The Van-FL dataset
+
+## Description
+
+As the `DnaX/FtsZ-set`, the `Van-FL set` is a subset of a dataset
+generated and analyzed for [van Raaphorst, Kjos &
+Veening, 2017](https://www.pnas.org/content/early/2017/06/30/1620608114).
+I included this dataset in BactMAP as an example of a dataset with
+[`objects`](objects) and two different
+[`conditions`](Combining-Dataframes), so it is a good set to try out
+functions as [`plotObjects()`](Subcellular-localization#plotobjects) or
+[`plotOverlay()`](Subcellular-localization#plotoverlay). The dataset
+contains 2 different cells: Wild Type (“WT”) *S. pneumoniae* and *S.
+pneumoniae* lacking the gene *mapZ* (“DM”). These cells where treated
+with fluorescent vancomycin and imaged. The septa were detected as
+objects, the cells as meshes using [`Oufti`](www.oufti.org).
+
+## The WT-subset
+
+**an [`object_relative`](objects) dataframe containing the coordinates**
+**and shape descriptors of the fluorescent objects (septa as stained by**
+**fluorescent vancomycin) in Wild Type pneumococcus, and a [`mesh`](mesh)**
+**dataframe containing the coordinates and shape descriptors of the**
+**pneumococcal cells.**
+
+## Usage
+
+``` r
+#objects
+VanFL_objWT
+
+#mesh
+VanFL_meshWT
+```
+
+## Source
+
+van Raaphorst, Renske, Morten Kjos, and Jan-Willem Veening. “Chromosome
+segregation drives division site selection in Streptococcus pneumoniae.”
+Proceedings of the National Academy of Sciences 114.29 (2017):
+E5959-E5968
+
+## Examples
+
+For more examples, see
+[`plotObjects()`](Subcellular-localization#plotobjects)
+
+``` r
+summary(bactMAP::VanFL_objWT)
+```
+
+    ##      frame            cell         max.length        obnum      
+    ##  Min.   :1.000   Min.   :  1.0   Min.   :17.92   Min.   :1.000  
+    ##  1st Qu.:2.000   1st Qu.: 60.0   1st Qu.:24.74   1st Qu.:1.000  
+    ##  Median :5.000   Median :155.0   Median :26.77   Median :1.000  
+    ##  Mean   :4.867   Mean   :119.5   Mean   :28.18   Mean   :1.506  
+    ##  3rd Qu.:8.000   3rd Qu.:173.0   3rd Qu.:29.50   3rd Qu.:2.000  
+    ##  Max.   :9.000   Max.   :189.0   Max.   :44.45   Max.   :4.000  
+    ##                                  NA's   :26      NA's   :5      
+    ##       num            obpath          obID             max.width    
+    ##  Min.   :  1.0   Min.   : 1.00   Length:3765        Min.   :14.39  
+    ##  1st Qu.: 63.0   1st Qu.: 7.00   Class :character   1st Qu.:16.45  
+    ##  Median :148.0   Median :14.00   Mode  :character   Median :17.03  
+    ##  Mean   :154.4   Mean   :16.86                      Mean   :16.92  
+    ##  3rd Qu.:244.0   3rd Qu.:22.00                      3rd Qu.:17.44  
+    ##  Max.   :328.0   Max.   :84.00                      Max.   :18.61  
+    ##                  NA's   :5                          NA's   :26     
+    ##       Dum                Lmid              ob_out_x       
+    ##  Min.   :-5.93760   Min.   :-1.047667   Min.   :-1.55394  
+    ##  1st Qu.:-0.03004   1st Qu.:-0.095982   1st Qu.:-0.21668  
+    ##  Median : 0.01509   Median : 0.008118   Median :-0.01836  
+    ##  Mean   :-0.04567   Mean   :-0.028105   Mean   :-0.03678  
+    ##  3rd Qu.: 0.07370   3rd Qu.: 0.072275   3rd Qu.: 0.18314  
+    ##  Max.   : 2.03162   Max.   : 0.759431   Max.   : 1.41061  
+    ##  NA's   :31         NA's   :31          NA's   :31        
+    ##     ob_out_y            pole1             pole2            max_um     
+    ##  Min.   :-0.87521   Min.   :-1.4348   Min.   :0.5784   Min.   :1.157  
+    ##  1st Qu.:-0.20162   1st Qu.:-0.9520   1st Qu.:0.7986   1st Qu.:1.597  
+    ##  Median : 0.04066   Median :-0.8639   Median :0.8639   Median :1.728  
+    ##  Mean   : 0.03150   Mean   :-0.9095   Mean   :0.9095   Mean   :1.819  
+    ##  3rd Qu.: 0.27449   3rd Qu.:-0.7986   3rd Qu.:0.9520   3rd Qu.:1.904  
+    ##  Max.   : 0.75336   Max.   :-0.5784   Max.   :1.4348   Max.   :2.870  
+    ##  NA's   :31         NA's   :26        NA's   :26       NA's   :26     
+    ##      maxwum      
+    ##  Min.   :0.9289  
+    ##  1st Qu.:1.0621  
+    ##  Median :1.0993  
+    ##  Mean   :1.0924  
+    ##  3rd Qu.:1.1256  
+    ##  Max.   :1.2012  
+    ##  NA's   :26
+
+``` r
+bactMAP::plotRaw(meshdata=bactMAP::VanFL_meshWT)
+```
+
+![](Example-Datasets-in-BactMAP_files/figure-gfm/unnamed-chunk-14-1.png)<!-- -->
+
+## The DM-subset
+
+**an [`object_relative`](objects) dataframe containing the coordinates**
+**and shape descriptors of the fluorescent objects (septa as stained by**
+**fluorescent vancomycin) in pneumococcus where *mapZ* is replaced for a**
+**chloramphenical resistance marker, and a [`mesh`](mesh) dataframe**
+**containing the coordinates and shape descriptors of the same**
+**pneumococcal cells. **
+
+## Usage
+
+``` r
+#objects
+VanFL_objDM
+
+#mesh
+VanFL_meshDM
+```
+
+## Source
+
+van Raaphorst, Renske, Morten Kjos, and Jan-Willem Veening. “Chromosome
+segregation drives division site selection in Streptococcus pneumoniae.”
+Proceedings of the National Academy of Sciences 114.29 (2017):
+E5959-E5968
+
+## Examples
+
+For more examples, see
+[`plotOverlay()`](Subcellular-localization#plotoverlay)
+
+``` r
+summary(bactMAP::VanFL_objDM)
+```
+
+    ##      frame             cell         max.length        obnum      
+    ##  Min.   : 1.000   Min.   : 3.00   Min.   :18.50   Min.   :1.000  
+    ##  1st Qu.: 4.000   1st Qu.:25.00   1st Qu.:23.68   1st Qu.:1.000  
+    ##  Median : 7.000   Median :40.00   Median :27.49   Median :1.000  
+    ##  Mean   : 6.588   Mean   :37.15   Mean   :29.50   Mean   :1.763  
+    ##  3rd Qu.:10.000   3rd Qu.:52.00   3rd Qu.:35.72   3rd Qu.:2.000  
+    ##  Max.   :10.000   Max.   :60.00   Max.   :43.61   Max.   :5.000  
+    ##                                   NA's   :51      NA's   :3      
+    ##       num            obpath          obID             max.width    
+    ##  Min.   :  3.0   Min.   : 1.00   Length:1908        Min.   :15.13  
+    ##  1st Qu.: 64.0   1st Qu.: 8.00   Class :character   1st Qu.:17.14  
+    ##  Median :137.0   Median :15.00   Mode  :character   Median :18.00  
+    ##  Mean   :141.8   Mean   :17.33                      Mean   :18.09  
+    ##  3rd Qu.:220.0   3rd Qu.:24.00                      3rd Qu.:19.29  
+    ##  Max.   :262.0   Max.   :73.00                      Max.   :20.36  
+    ##                  NA's   :3                          NA's   :51     
+    ##       Dum                Lmid             ob_out_x       
+    ##  Min.   :-4.61623   Min.   :-0.93076   Min.   :-1.09986  
+    ##  1st Qu.:-0.05215   1st Qu.:-0.24524   1st Qu.:-0.22804  
+    ##  Median : 0.02144   Median : 0.00473   Median :-0.03272  
+    ##  Mean   : 0.14133   Mean   :-0.01610   Mean   :-0.01446  
+    ##  3rd Qu.: 0.29018   3rd Qu.: 0.13257   3rd Qu.: 0.20792  
+    ##  Max.   : 5.52891   Max.   : 1.09036   Max.   : 1.45269  
+    ##  NA's   :54         NA's   :54         NA's   :54        
+    ##     ob_out_y            pole1             pole2            max_um     
+    ##  Min.   :-0.80697   Min.   :-1.4076   Min.   :0.5972   Min.   :1.194  
+    ##  1st Qu.:-0.20679   1st Qu.:-1.1530   1st Qu.:0.7644   1st Qu.:1.529  
+    ##  Median : 0.07488   Median :-0.8873   Median :0.8873   Median :1.775  
+    ##  Mean   : 0.06105   Mean   :-0.9521   Mean   :0.9521   Mean   :1.904  
+    ##  3rd Qu.: 0.31968   3rd Qu.:-0.7644   3rd Qu.:1.1530   3rd Qu.:2.306  
+    ##  Max.   : 1.04965   Max.   :-0.5972   Max.   :1.4076   Max.   :2.815  
+    ##  NA's   :54         NA's   :51        NA's   :51       NA's   :51     
+    ##      maxwum      
+    ##  Min.   :0.9769  
+    ##  1st Qu.:1.1066  
+    ##  Median :1.1622  
+    ##  Mean   :1.1679  
+    ##  3rd Qu.:1.2451  
+    ##  Max.   :1.3144  
+    ##  NA's   :51
+
+``` r
+bactMAP::plotRaw(meshdata=bactMAP::VanFL_meshDM)
+```
+
+![](Example-Datasets-in-BactMAP_files/figure-gfm/unnamed-chunk-16-1.png)<!-- -->
