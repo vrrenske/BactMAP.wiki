@@ -33,9 +33,10 @@
 3. [Time-Lapse of DnaX and FtsZ](Time-Lapse-of-DnaX-and-FtsZ-in-the-pneumococcus)
 4. [Comparing Segmentations 1](Comparing-Segmentations-of-Staphylococcus-aureus)
 5. [Comparing Segmentations 2](Comparing-Segmentations-of-Streptococcus-pneumoniae)
-
+6. [Downloads](Downloads)
+----------------------
 ### Tutorials
-1. [Plotting Spot Localization](https://github.com/vrrenske/BactMAP/wiki/Plotting-spot-localization-using-createPlotlist())
+1. [Origin Localization](https://github.com/vrrenske/BactMAP/wiki/Localization)
 2. [Time-Lapse Analysis](Time-Lapse-Analysis)
-3. [Comparing Segmentations](https://github.com/vrrenske/BactMAP/wiki/Comparing_Segmentations)
+3. [Comparing Segmentations](https://github.com/vrrenske/BactMAP/wiki/Comparing-Segmentations)
 4. [Plotting Genealogy](Plotting-Genealogy)

@@ -1,0 +1,36 @@
+---
+title: "Phylogeny"
+output: github_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(bactMAP)
+```
+
+When the cell ancestry is tracked by Oufti or SuperSegger, BactMAP creates a set of data types describing this. Since the way of describing ancestry (through "nodes", "clades" and "edges") comes from phylogenetic trees, this set is called the *phylogeny*-set. It includes:
+
+## Phylo
+
+`Phylo` is a phylo object (see the [`ape`](http://ape-package.ird.fr/) package for more information) containing the information on which cell relates to which, and how long the lifetime of each cell is. An example package given in bactMAP is `ssbB_phylos`:
+
+```{r cars}
+summary(bactMAP::ssbB_phylos)
+```
+
+## Network
+
+`Network` contains the same information as `phylo`, but it is organized as an [`igraph`](https://igraph.org/redirect.html), making it compatible with network plotting packages as [`ggraph`](https://www.data-imaginist.com/2017/ggraph-introduction-layouts/). An example of a network dataset is given inside bactMAP and is named `ssbB_network`:
+
+```{r pressure}
+library(igraph)
+plot(bactMAP::ssbB_network)
+```
+
+## Data_attributes
+
+`Phylo` and `Network` are accompanied by `data_attributes`, a dataframe containing the data included in the analysis (this can be cell fluorescence, size or spot localization) combined with the cell's genealogy identifiers (`node`, `parent`, `nodelabel`, `edgelength`). This makes it possible to plot the data attributes on top of genealogy trees using [`ggtree`](https://bioconductor.org/packages/devel/bioc/vignettes/ggtree/inst/doc/ggtree.html). An example dataset retrieved using SuperSegger is saved inside bactMAP:
+
+```{r trees}
+summary(bactMAP::ssbB_meanfluo)
+```

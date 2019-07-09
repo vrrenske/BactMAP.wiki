@@ -3,19 +3,19 @@
 
 ## Go to:
 
-1.  [createPlotlist](#createplotlist)
+1.  [createPlotList](#createPlotList)
 2.  [plotObjects](#plotobjects)
 3.  [plotOverlay](#plotoverlay)
 4.  [plotTrack](#plottrack)
 
-## createPlotlist
+## createPlotList
 
 *Function to create descriptive plots of spot localization per group of
 cells*
 
 ### Description
 
-createPlotlist() is a plotting function which combines detected
+createPlotList() is a plotting function which combines detected
 fluorescent spot localization with mesh outline information to plot
 demographs, projections, histograms and a data summary in one go. These
 functions are all combined because they need similar data preparation.
@@ -30,7 +30,7 @@ returned by the function.
 ### Usage
 
 ``` r
-createplotlist <- function(spotdata,
+createPlotList <- function(spotdata,
                             meshdata
                             groups=4,
                             colorpalette="GreenYellow",
@@ -77,7 +77,7 @@ to modify each individual plot using ggplot commands or convert it to a
 plotly object using
 [ggplotly](https://www.rdocumentation.org/packages/plotly/versions/4.8.0/topics/ggplotly).
 Check the [tutorial on localization
-plotting](Plotting-spots-using-createPlotlist\(\)) for examples.
+plotting](Plotting-spots-using-createPlotList\(\)) for examples.
 
 ### References
 
@@ -93,22 +93,18 @@ E5959-E5968.](\(https://www.pnas.org/content/early/2017/06/30/1620608114\))
 ``` r
 ##use data from example dataset
 library(bactMAP)
+
 ##1. detected peaks:
-SMC_peaks <- system.file("extdata", "SMC_peaks.txt", package = "bactMAP")
-SMC_extrP <- extr_ISBatch(SMC_peaks)
+peaks <- bactMAP::DnaX_tracks
+
 
 ##2. mesh outlines:
-SMC_morph <- system.file("extdata", "SMC_mesh.MAT", package="bactMAP")
-SMC_mesh <- extr_Morphometrics(SMC_morph)
+mesh <- bactMAP::DnaX_mesh
 
 
 ##create list of plots, ordered by length, grouped in 6 groups.
-GFPlist <- createPlotlist(SMC_extrP$spotframe, SMC_mesh$mesh, groups=6,  colorpalette="GreenYellow", AllPlot=T)
-```
+GFPlist <- createPlotList(peaks, mesh, groups=6,  colorpalette="GreenYellow", AllPlot=T, showPlot=FALSE)
 
-    ## ===========================================================================
-
-``` r
 #have a look at the "plottotal" plot
 plot(GFPlist$plottotal)
 ```
@@ -116,36 +112,39 @@ plot(GFPlist$plottotal)
 ![](Subcellular-localization_files/figure-gfm/unnamed-chunk-2-1.png)<!-- -->
 
 ``` r
+#save PDF of the 6 grouped plots (qplots)
+ggplot2::ggsave(GFPlist$qplots, filename="GroupPlots.PDF")
+
 #see summary:
 GFPlist$data_summary$Full_dataset
 ```
 
     ## $Total_amount_of_cells
-    ## [1] 9010
+    ## [1] 3890
     ## 
     ## $Spot_distance_from_midcell_length_axis
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ## -20.283  -5.714  -0.119   0.421   6.916  18.858    8038 
+    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max.     NA's 
+    ## -14.6329  -0.9614   1.9133   1.8945   5.2385  17.0349      433 
     ## 
     ## $Spot_distance_from_midcell_width_axis
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##  -9.322  -3.409  -0.787  -0.600   2.080   8.653    8038 
+    ## -6.3754 -1.9099 -0.3906 -0.4696  0.9774  5.5524     433 
     ## 
     ## $Cell_length
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   9.761  23.280  28.064  28.260  32.719  61.471    8038 
+    ##   11.75   23.82   28.41   28.41   32.83   45.96     433 
     ## 
     ## $Cell_width
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   6.218  15.291  15.851  16.047  16.578  23.873    8038 
+    ##   10.83   13.08   13.78   13.73   14.46   15.55     433 
     ## 
     ## $Distribution_spots_per_cell
-    ##    0    1    2    3    4    5    6 
-    ## 8038  740  160   49   16    6    1
+    ##    0    1    2    3    4 
+    ##  433 2554  804   90    9
 
 ## PlotObjects
 
-*Create plots similar to createPlotlist using intracellular object
+*Create plots similar to createPlotList using intracellular object
 outlines instead of points.*
 
 ### Description
@@ -190,26 +189,22 @@ length.
 #get objects & meshes from WT D39 cells stained with Van-FL, analyzed with oufti.
 
 library(bactMAP)
-
-VanFL <- system.file("extdata", "WT_obj.txt", package = "bactMAP")
-
-#extract data using extr_Oufti
-
-ex_VanFL <- extr_Oufti(VanFL, mag="100x_DVMolgen")
+objects <- VanFL_objWT
+meshes <- VanFL_meshWT
 
 #plot objects
 
-plotObjects(ex_VanFL$object_relative, ex_VanFL$mesh, groups=4, transparency=0.1)
+plotObjects(objects, meshes, groups=4, transparency=0.1)
 ```
 
 ![](Subcellular-localization_files/figure-gfm/unnamed-chunk-4-1.png)<!-- -->
 
 ``` r
-#change colors/layout
+#change colors/layout; this example requires the packages "ggdark" and "ggplot2"
 
 library(ggdark)
 library(ggplot2)
-plotObjects(ex_VanFL$object_relative, ex_VanFL$mesh, groups=4, transparency=0.1, cellcolor="grey40", objectcolor="magenta") + ggdark::dark_theme_minimal()
+plotObjects(objects, meshes, groups=4, transparency=0.1, cellcolor="grey40", objectcolor="magenta") + ggdark::dark_theme_minimal()
 ```
 
 ![](Subcellular-localization_files/figure-gfm/unnamed-chunk-4-2.png)<!-- -->
@@ -269,15 +264,15 @@ plots:
 ``` r
 ##get data from BactMAP package
 #condition one: wild type
-WT <- system.file("extdata", "WT_obj.txt", package = "bactMAP")
+WT_objects <- VanFL_objWT
+WT_mesh <- VanFL_meshWT
+
 #condition 2: dmapZ
-DM <- system.file("extdata", "DmapZ_obj.txt", package="bactMAP")
+DM_objects <- VanFL_objDM
+DM_mesh <- VanFL_meshDM
 
-WT_extr <- extr_Oufti(WT, mag="100x_DVMolgen")
-DM_extr <- extr_Oufti(DM, mag="100x_DVMolgen")
-
-comboMesh <- combineDataframes(list(WT_extr$mesh, DM_extr$mesh), listofconditions=list("WildType", "DeltaMapZ"))
-comboObjects <- combineDataframes(list(WT_extr$object_relative, DM_extr$object_relative), listofconditions=list("WildType", "DeltaMapZ"))
+comboMesh <- combineDataframes(list(WT_mesh, DM_mesh), listofconditions=list("WildType", "DeltaMapZ"))
+comboObjects <- combineDataframes(list(WT_objects, DM_objects), listofconditions=list("WildType", "DeltaMapZ"))
 
 plotOverlay(meshdata=comboMesh$finalframe,
             objectdata=comboObjects$finalframe,
@@ -285,10 +280,6 @@ plotOverlay(meshdata=comboMesh$finalframe,
             quantiles=4,
             type="projection")
 ```
-
-    ## [1] "M"
-    ## [1] "O"
-    ## [1] "CON"
 
 ![](Subcellular-localization_files/figure-gfm/unnamed-chunk-6-1.png)<!-- -->
 

@@ -35,22 +35,22 @@ bactMAP::ssbB_meanfluo
 A data frame with the following
 columns:
 
-| Column Name   | Description                                                                                                                                                                                       |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `node`        | the number of the node in the genealogy tree                                                                                                                                                      |
-| `birth`       | birthframe of this cell                                                                                                                                                                           |
-| `cell`        | cell identifier. unique per frame.                                                                                                                                                                |
-| `death`       | death frame (or frame the cell divides) of this cell                                                                                                                                              |
-| `edgelength`  | the time (in frames) of the cell division                                                                                                                                                         |
-| `fluorsum`    | the sum of the total fluorescence inside the cell. inherited from SuperSegger (`'fluor sum'`, see the [SuperSegger Wiki](https://github.com/wiggins-lab/SuperSegger/wiki)                         |
-| `fluormean`   | the mean of the total fluorescence inside the cell. inherited from SuperSegger (`'fluor mean'`, see the [SuperSegger Wiki](https://github.com/wiggins-lab/SuperSegger/wiki)                       |
-| `fluorsum_D`  | the sum of the fluorescence at cell division . inherited from SuperSegger (`'fluor sum death'`, see the [SuperSegger Wiki](https://github.com/wiggins-lab/SuperSegger/wiki) for more information) |
-| `fluormean_D` | the mean of the total fluorescence at cell division. inherited from SuperSegger (`'fluor mean death'`, see the [SuperSegger Wiki](https://github.com/wiggins-lab/SuperSegger/wiki)                |
-| `parent`      | the node of the parent of this cell                                                                                                                                                               |
-| `child1`      | the cell number of the daughter cell of this cell                                                                                                                                                 |
-| `child2`      | the cell number of the other daughter cell of this cell                                                                                                                                           |
-| `root`        | the root of the genealogy tree. by default, this is 0.                                                                                                                                            |
-| `nodelabel`   | the cell number corresponding to the node                                                                                                                                                         |
+| Column Name   | Description                                                                                                                                                                         |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `node`        | the number of the node in the genealogy tree                                                                                                                                        |
+| `birth`       | birthframe of this cell                                                                                                                                                             |
+| `cell`        | cell identifier. unique per frame.                                                                                                                                                  |
+| `death`       | death frame (or frame the cell divides) of this cell                                                                                                                                |
+| `edgelength`  | the time (in frames) of the cell division                                                                                                                                           |
+| `fluorsum`    | the sum of the total fluorescence inside the cell. inherited from SuperSegger (`'fluor sum'`, see the [SuperSegger Wiki](https://github.com/wiggins-lab/SuperSegger/wiki))          |
+| `fluormean`   | the mean of the total fluorescence inside the cell. inherited from SuperSegger (`'fluor mean'`, see the [SuperSegger Wiki](https://github.com/wiggins-lab/SuperSegger/wiki))        |
+| `fluorsum_D`  | the sum of the fluorescence at cell division . inherited from SuperSegger (`'fluor sum death'`, see the [SuperSegger Wiki](https://github.com/wiggins-lab/SuperSegger/wiki))        |
+| `fluormean_D` | the mean of the total fluorescence at cell division. inherited from SuperSegger (`'fluor mean death'`, see the [SuperSegger Wiki](https://github.com/wiggins-lab/SuperSegger/wiki)) |
+| `parent`      | the node of the parent of this cell                                                                                                                                                 |
+| `child1`      | the cell number of the daughter cell of this cell                                                                                                                                   |
+| `child2`      | the cell number of the other daughter cell of this cell                                                                                                                             |
+| `root`        | the root of the genealogy tree. by default, this is 0.                                                                                                                              |
+| `nodelabel`   | the cell number corresponding to the node                                                                                                                                           |
 
 ### Source
 
@@ -217,27 +217,28 @@ bactMAP::DnaX_mesh
 A data frame with the following
 columns:
 
-| Column Name                                                       | Description                                                                                                            |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `X`                                                               | x-coordinate of cell outline point (pixels)                                                                            |
-| `Y`                                                               | y-coordinate of cell outline point (pixels)                                                                            |
-| `cell`                                                            | cell identifier. unique per frame.                                                                                     |
-| `frame`                                                           | frame identifier. in this case, an image was taken every 20 seconds, so 1 frame corresponds to 20s.                    |
-| `num`                                                             | number indicating the order of cell outline points (useful for plotting polygons)                                      |
-| `max.width`                                                       | maximum cell width in pixels                                                                                           |
-| `length`                                                          | the point of cell length from pole 0                                                                                   |
-| `steplength`                                                      | the distance (over the length axis) of this cell outline point from the previous cell outline point                    |
-| `max.length`                                                      | the maximum cell length of the given cell                                                                              |
-| `xy`                                                              | indicates whether it’s the right or the left side of the cell (inherited from oufti)                                   |
-| `area`                                                            | cell area in pixels^2                                                                                                  |
-| `angle`                                                           | the angle of the cells length axis to the horizontal line of the image.                                                |
-| ``Xmid` \| the mid-point (pixel x-coordinate) of the cell `Ymid`` | the mid-point (pixel y-coordinate) of the cell                                                                         |
-| `X_rot`                                                           | the x-coordinate of the cell outline point (in pixels) when the cell length axis is horizontal, with mid-cell at (0,0) |
-| `Y_rot`                                                           | the y-coordinate of the cell outline point (in pixels) when the cell length axis is horizontal, with mid-cell at (0,0) |
-| `max_um`                                                          | the maximum cell length in micron                                                                                      |
-| `maxwum`                                                          | the maximum cell width in micron                                                                                       |
-| `Xrotum`                                                          | the x-coordinate of the cell outline point (in micron) when the cell length axis is horizontal, with mid-cell at (0,0) |
-| `Yrotum`                                                          | the y-coordinate of the cell outline point (in micron) when the cell lenth axis is horizontal, with mid-cell at (0,0)  |
+| Column Name  | Description                                                                                                            |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| `X`          | x-coordinate of cell outline point (pixels)                                                                            |
+| `Y`          | y-coordinate of cell outline point (pixels)                                                                            |
+| `cell`       | cell identifier. unique per frame.                                                                                     |
+| `frame`      | frame identifier. in this case, an image was taken every 20 seconds, so 1 frame corresponds to 20s.                    |
+| `num`        | number indicating the order of cell outline points (useful for plotting polygons)                                      |
+| `max.width`  | maximum cell width in pixels                                                                                           |
+| `length`     | the point of cell length from pole 0                                                                                   |
+| `steplength` | the distance (over the length axis) of this cell outline point from the previous cell outline point                    |
+| `max.length` | the maximum cell length of the given cell                                                                              |
+| `xy`         | indicates whether it’s the right or the left side of the cell (inherited from oufti)                                   |
+| `area`       | cell area in pixels^2                                                                                                  |
+| `angle`      | the angle of the cells length axis to the horizontal line of the image.                                                |
+| `Xmid`       | the mid-point (pixel x-coordinate) of the cell                                                                         |
+| `Ymid`       | the mid-point (pixel y-coordinate) of the cell                                                                         |
+| `X_rot`      | the x-coordinate of the cell outline point (in pixels) when the cell length axis is horizontal, with mid-cell at (0,0) |
+| `Y_rot`      | the y-coordinate of the cell outline point (in pixels) when the cell length axis is horizontal, with mid-cell at (0,0) |
+| `max_um`     | the maximum cell length in micron                                                                                      |
+| `maxwum`     | the maximum cell width in micron                                                                                       |
+| `Xrotum`     | the x-coordinate of the cell outline point (in micron) when the cell length axis is horizontal, with mid-cell at (0,0) |
+| `Yrotum`     | the y-coordinate of the cell outline point (in micron) when the cell lenth axis is horizontal, with mid-cell at (0,0)  |
 
 ### Source
 
