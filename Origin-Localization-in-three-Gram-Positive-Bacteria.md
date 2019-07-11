@@ -1,6 +1,3 @@
-Origin localization in three gram-positive bacteria
-================
-
 ## Download dataset
 
 Download a *.zip* of this collection
