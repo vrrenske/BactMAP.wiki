@@ -12,7 +12,7 @@ figures.*
 ### 1.1 Install devtools to get the newest version of BacTMAP from GitHub:
 
 To install packages using R, you generally use the command
-**install.packages**. However, some packages, like BactMAP, are still in
+`install.packages()`. However, some packages, like BactMAP, are still in
 development and don’t exist in the R package database CRAN. For these
 packages, you can use *devtools* to install a package directly from a
 GitHub repository.
@@ -73,6 +73,8 @@ tutorial files (or where your own files are).
 > There are multiple ways to set your working directory: using the
 > terminal, by prompting a GUI, or within Rstudio:
 
+> 
+
 ``` r
 setwd("type_the_correct_path_here") 
 #or
@@ -80,7 +82,7 @@ setwd(choose.dir()) #directory picker GUI, doesn't work in MAC!
 #or
 ```
 
-![Setting the working directory in Rstudio](wdcapture.PNG)
+> ![Setting the working directory in Rstudio](wdcapture.PNG)
 
 ## 3\. The analysis: importing your data
 
@@ -98,7 +100,7 @@ also curious to see whether our personal preferences and beliefs (when
 should 2 cells be split?) are influencing the outcome of the
 segmentation.
 
-![*S. pneumoniae* D39](phase_pneumo_comparing.jpg)
+![*S. pneumoniae* D39](phase_pneumo_comparing2.jpg)
 
 Three of my colleagues and myself segmented the image. One of my
 colleagues even did it twice using two different programs. You can find
@@ -142,7 +144,8 @@ plotRaw(tiffdata=pneumoTIFF)
 
 That looks good. I’ll get back to the
 [`plotRaw`](https://github.com/vrrenske/BactMAP/wiki/Plots-using-TIFFs#plotraw)
-[later](#4.3), let’s first get all the segmentation datasets in R.
+[later](#43-checking-the-cell-outlines-using-plotraw), let’s first get
+all the segmentation datasets in R.
 
 ### 3.2 Load all segmentation datasets
 
@@ -238,13 +241,13 @@ renMorph <- extr_Morphometrics("FigS2/Morphometrics_Renske/PHASE_17-Jan-2019_CON
 ## 4\. A closer look
 
 Now we have six datasets in our environment, which are all large lists:
-1 [`raw image`](Raw-Images) output and 5 lists outputs of a phase
+one [`raw image`](Raw-Images) output and five lists outputs of a phase
 segmentation. Let’s have a closer look at these five
 outputs.
 
 ### 4.1 The output of `extr_`-functions after importing segmentation data
 
-Each output of our 5 segmentation imports is a
+Each output of our five segmentation imports is a
 [list](http://www.r-tutor.com/r-introduction/list) including (at least)
 the following items:
 
@@ -302,23 +305,23 @@ summary(clemOuf$mesh)
 You see that the `mesh` dataframe contains a lot of variables. They are
 explained in more detail in the [`mesh` documentation](mesh).
 
-  - `X`, `Y`, `X_rot`, `Y_rot`, `Xrotum` & `Yrotum` are all coordinates
-    of cell outlines. `X` &`Y` are the original coordinates, `X_rot` &
-    `Y_rot` are those in pixels, where mid-cell is at \[0,0\] and the
-    length axis is parallel to the x axis, and `Xrotum` & `Yrotum` are
-    the same points in micron.
-  - `Xmid` and `Ymid` are the coordinates of each mid-cell.
-  - `cell` and `frame` correnspond to the cell ID and which image frame
-    it is (in our case, all is 1)
-  - `area`, `max.length` & `max.width` are cell area, maximum length and
-    maximum width. `max_um` is the maximum length in micron, wher
-    `maxwum` is the maximum width in micron.
-  - `angle` is the angle of the length axis of the cell to the x axis.
-    this is used to determine `X_rot` and `Y_rot`.
-  - `length`, `num`, `xy` and `steplength` are all Oufti-specific. These
-    variables are used to create the cell mesh. For more information,
-    check [`extr_Oufti()`](extr_Oufti)’s documentation and [Oufti’s web
-    page](www.oufti.org).
+>   - `X`, `Y`, `X_rot`, `Y_rot`, `Xrotum` & `Yrotum` are all
+>     coordinates of cell outlines. `X` &`Y` are the original
+>     coordinates, `X_rot` & `Y_rot` are those in pixels, where mid-cell
+>     is at \[0,0\] and the length axis is parallel to the x axis, and
+>     `Xrotum` & `Yrotum` are the same points in micron.
+>   - `Xmid` and `Ymid` are the coordinates of each mid-cell.
+>   - `cell` and `frame` correnspond to the cell ID and which image
+>     frame it is (in our case, all is 1)
+>   - `area`, `max.length` & `max.width` are cell area, maximum length
+>     and maximum width. `max_um` is the maximum length in micron, wher
+>     `maxwum` is the maximum width in micron.
+>   - `angle` is the angle of the length axis of the cell to the x axis.
+>     this is used to determine `X_rot` and `Y_rot`.
+>   - `length`, `num`, `xy` and `steplength` are all Oufti-specific.
+>     These variables are used to create the cell mesh. For more
+>     information, check [`extr_Oufti()`](extr_Oufti)’s documentation
+>     and [Oufti’s web page](www.oufti.org).
 
 You see that the function `summary()` already gives you some insight in
 the distribution of cell sizes within the dataset. [Later]() I’ll plot
@@ -442,8 +445,8 @@ Now we have a dataset `allFrames`, with which we can continue working.
 > these have the extra identifier variable “condition”
 
 I encourage you to use **View()**, **summarytools::dfSummary()** and the
-other functions mentioned in [section 4.2](#4.2) to have a good look at
-the data\!
+other functions mentioned in [section 4.2](#42-The-mesh) to have a good
+look at the data\!
 
 ## 6 Comparing meshes. Is there a difference?
 
@@ -507,9 +510,8 @@ ggplot(onePerCell, aes(x=condition, y=max_um)) + #base plot
 ![](comparing-segmentations_files/figure-gfm/plotdistr-1.png)<!-- -->
 
 I like to see the single data points because you get a better view of
-the outliers. In the [last paragraph of this
-tutorial](#7.1%20On%20Plotting) I’ll list a few extra options for
-plotting nice graphs.
+the outliers. In the [last paragraph of this tutorial](#71-On-Plotting)
+I’ll list a few extra options for plotting nice graphs.
 
 ### 6.2 Number of cells/segmentation
 
@@ -535,7 +537,8 @@ ggplot(onePerCell, aes(x=condition)) + geom_bar()
 ![](comparing-segmentations_files/figure-gfm/amounts-1.png)<!-- -->
 
 Apart from cell length and number, we can also look at other cell
-dimensions, as width or area. I will show these in [section 7.](#7).
+dimensions, as width or area. I will show these in [section
+7](#7-extras).
 
 ### 6.3 Comparing segmentations using `plotRaw()`
 
@@ -569,7 +572,7 @@ listOfPlots <- lapply(allFrames$originaldata,
 Now I have a list of plots\! If you call for it in the terminal you will
 get each plot plotted after each other. But I want to see them all in
 one go\! For this, I use another handy function called `arrangeGrob()`
-from the package `gridExtra`
+from the package `gridExtra`.
 
 ``` r
 plot(

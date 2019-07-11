@@ -3,7 +3,7 @@ title: "Example Datasets in BactMAP"
 output: github_document
 ---
 
-*For beginning users to be able to play around with the plotting functions of BactMAP, I included two example datasets inside the R package. These sets are the [`ssbB-set`](#the-ssbb-set)(kindly donated by my colleague [Arnau](http://orcid.org/0000-0002-0829-511X)) and the [`dnaX/ftsZ-set`](#the-dnaxftsz-set). Below you can find the documentation of the dataframes:*
+*For beginning users to be able to play around with the plotting functions of BactMAP, I included two example datasets inside the R package. These sets are the [`ssbB-set`](#the-ssbb-set)(kindly donated by my colleague [Arnau](http://orcid.org/0000-0002-0829-511X)), the [`dnaX/ftsZ-set`](#the-dnaxftsz-set) and the ['Van-FL dataset'](#the-Van-FL-dataset). Below you can find the documentation:*
 
 # The ssbB-set
 
@@ -30,10 +30,10 @@ Column Name | Description
 `cell` | cell identifier. unique per frame.
 `death` | death frame (or frame the cell divides) of this cell
 `edgelength` | the time (in frames) of the cell division
-`fluorsum` | the sum of the total fluorescence inside the cell. inherited from SuperSegger (`'fluor sum'`, see the [SuperSegger Wiki](https://github.com/wiggins-lab/SuperSegger/wiki)
-`fluormean` | the mean of the total fluorescence inside the cell. inherited from SuperSegger (`'fluor mean'`, see the [SuperSegger Wiki](https://github.com/wiggins-lab/SuperSegger/wiki)
-`fluorsum_D` | the sum of the fluorescence at cell division . inherited from SuperSegger (`'fluor sum death'`, see the [SuperSegger Wiki](https://github.com/wiggins-lab/SuperSegger/wiki) for more information)
-`fluormean_D` | the mean of the total fluorescence at cell division. inherited from SuperSegger (`'fluor mean death'`, see the [SuperSegger Wiki](https://github.com/wiggins-lab/SuperSegger/wiki)
+`fluorsum` | the sum of the total fluorescence inside the cell. inherited from SuperSegger (`'fluor sum'`, see the [SuperSegger Wiki](https://github.com/wiggins-lab/SuperSegger/wiki))
+`fluormean` | the mean of the total fluorescence inside the cell. inherited from SuperSegger (`'fluor mean'`, see the [SuperSegger Wiki](https://github.com/wiggins-lab/SuperSegger/wiki))
+`fluorsum_D` | the sum of the fluorescence at cell division . inherited from SuperSegger (`'fluor sum death'`, see the [SuperSegger Wiki](https://github.com/wiggins-lab/SuperSegger/wiki))
+`fluormean_D` | the mean of the total fluorescence at cell division. inherited from SuperSegger (`'fluor mean death'`, see the [SuperSegger Wiki](https://github.com/wiggins-lab/SuperSegger/wiki))
 `parent` | the node of the parent of this cell
 `child1` | the cell number of the daughter cell of this cell
 `child2` | the cell number of the other daughter cell of this cell
@@ -141,8 +141,8 @@ Column Name | Description
 `xy` | indicates whether it's the right or the left side of the cell (inherited from oufti)
 `area` | cell area in pixels^2
 `angle` | the angle of the cells length axis to the horizontal line of the image.
-``Xmid` | the mid-point (pixel x-coordinate) of the cell
-`Ymid`` | the mid-point (pixel y-coordinate) of the cell
+`Xmid` | the mid-point (pixel x-coordinate) of the cell
+`Ymid` | the mid-point (pixel y-coordinate) of the cell
 `X_rot` | the x-coordinate of the cell outline point (in pixels) when the cell length axis is horizontal, with mid-cell at (0,0)
 `Y_rot` | the y-coordinate of the cell outline point (in pixels) when the cell length axis is horizontal, with mid-cell at (0,0)
 `max_um` | the maximum cell length in micron
@@ -252,4 +252,75 @@ bactMAP::bactKymo(bactMAP::TurnedCell4, timeD=TRUE, sizeAV=TRUE, mag="100x_DVMol
 
 ```
 
+# The Van-FL dataset
+
+## Description 
+
+As the `DnaX/FtsZ-set`, the `Van-FL set` is a subset of a dataset generated and analyzed for [van Raaphorst, Kjos & Veening, 2017](https://www.pnas.org/content/early/2017/06/30/1620608114). I included this dataset in BactMAP as an example of a dataset with [`objects`](objects) and two different [`conditions`](Combining-Dataframes), so it is a good set to try out functions as [`plotObjects()`](Subcellular-localization#plotobjects) or [`plotOverlay()`](Subcellular-localization#plotoverlay). The dataset contains 2 different cells: Wild Type ("WT") *S. pneumoniae* and *S. pneumoniae* lacking the gene *mapZ* ("DM"). These cells where treated with fluorescent vancomycin and imaged. The septa were detected as objects, the cells as meshes using [`Oufti`](www.oufti.org). 
+
+
+## The WT-subset
+
+**an [`object_relative`](objects) dataframe containing the coordinates and shape descriptors of the fluorescent objects (septa as stained by fluorescent vancomycin) in Wild Type pneumococcus, and a [`mesh`](mesh) dataframe containing the coordinates and shape descriptors of the pneumococcal cells. **
+
+## Usage
+
+```{r, eval=F}
+
+#objects
+VanFL_objWT
+
+#mesh
+VanFL_meshWT
+
+```
+
+## Source
+
+van Raaphorst, Renske, Morten Kjos, and Jan-Willem Veening. "Chromosome segregation drives division site selection in Streptococcus pneumoniae." Proceedings of the National Academy of Sciences 114.29 (2017): E5959-E5968
+
+## Examples
+
+For more examples, see [`plotObjects()`](Subcellular-localization#plotobjects)
+
+```{r}
+
+summary(bactMAP::VanFL_objWT)
+
+bactMAP::plotRaw(meshdata=bactMAP::VanFL_meshWT)
+
+```
+
+
+## The DM-subset
+
+**an [`object_relative`](objects) dataframe containing the coordinates and shape descriptors of the fluorescent objects (septa as stained by fluorescent vancomycin) in pneumococcus where *mapZ* is replaced for a chloramphenical resistance marker, and a [`mesh`](mesh) dataframe containing the coordinates and shape descriptors of the same pneumococcal cells. **
+
+## Usage
+
+```{r, eval=F}
+
+#objects
+VanFL_objDM
+
+#mesh
+VanFL_meshDM
+
+```
+
+## Source
+
+van Raaphorst, Renske, Morten Kjos, and Jan-Willem Veening. "Chromosome segregation drives division site selection in Streptococcus pneumoniae." Proceedings of the National Academy of Sciences 114.29 (2017): E5959-E5968
+
+## Examples
+
+For more examples, see [`plotOverlay()`](Subcellular-localization#plotoverlay)
+
+```{r}
+
+summary(bactMAP::VanFL_objDM)
+
+bactMAP::plotRaw(meshdata=bactMAP::VanFL_meshDM)
+
+```
 
