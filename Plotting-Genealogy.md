@@ -1,18 +1,18 @@
 Use BactMAP & ggtree to plot SuperSegger data
 ================
 
-**In this short tutorial I’ll show how to use BactMAP to convert your
-[SuperSegger](https://github.com/wiggins-lab/SuperSegger/wiki) or
-[Oufti](www.oufti.org) genealogy data into tree plots. While all other
-parts of BactMAP contain fully automated plots, the tree plotting is a
-little different. While I plan to automate the plots further in the
-future, now this requires a little more coding on the user side. This
-tutorial aims to help you use the beautiful
-[ggtree](https://yulab-smu.github.io/treedata-book/) package and the
-[igraph](https://igraph.org/redirect.html) package for plotting the
-networks of cells, and use the
-[ggplot-functionalities](https://ggplot2.tidyverse.org/) to change the
-appearance of the plot the way you want. **
+**In this short tutorial I’ll show how to use BactMAP to convert your**
+**[SuperSegger](https://github.com/wiggins-lab/SuperSegger/wiki) or**
+**[Oufti](www.oufti.org) genealogy data into tree plots. While all other**
+**parts of BactMAP contain fully automated plots, the tree plotting is a**
+**little different. While I plan to automate the plots further in the**
+**future, now this requires a little more coding on the user side. This**
+**tutorial aims to help you use the beautiful**
+**[ggtree](https://yulab-smu.github.io/treedata-book/) package and the**
+**[igraph](https://igraph.org/redirect.html) package for plotting the**
+**networks of cells, and use the**
+**[ggplot-functionalities](https://ggplot2.tidyverse.org/) to change the**
+**appearance of the plot the way you want.**
 
 ## 1\. Install BactMAP
 
