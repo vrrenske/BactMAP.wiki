@@ -1,6 +1,3 @@
-
-# Comparing Segmentations of Staphylococcus aureus microscopy images.
-
 ## Download dataset
 
 Download a *.zip* of this collection
