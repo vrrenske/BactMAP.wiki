@@ -3,7 +3,7 @@
 decide which segmentation program you should use for your bug. I ran
 this analysis for figure S1 and S2 of our preprint (coming soon), where
 I compared the segmentation outputs of different programs (and people\!)
-for both S. aureus and S. pneumoniae images. Here I’ll show you how to
+for both *S. aureus* and *S. pneumoniae* images. Here I’ll show you how to
 recreate these
 figures.*
 
