@@ -1,6 +1,3 @@
-Raw Image
-================
-
 When importing a TIFF image using
 [`extr_OriginalStack()`](extr_Original), the resulting dataset is a
 **list of dataframes**. Each dataframe in the list corresponds to one
