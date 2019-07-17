@@ -87,7 +87,9 @@ perc_Division(timelapse, av = TRUE, plotgrowth = TRUE)
 | `av`         | When `av`==`TRUE`, the function returns a dataframe with the variables of the input dataframe averaged per binned division moment (`percentage_binned`). |
 | `plotgrowth` | When `plotgrowth`==`TRUE`, the function returns a plot of the cell growth by binned division point, growth speed and nth division.                       |
 
-Details This function estimates whether a division is a “full” division
+### Details 
+
+This function estimates whether a division is a “full” division
 by a set of cutoffs. In some cases, the segmentation data gives this
 information already. When this is the case, it can be more
 straightforward to use this data instead of this function.
@@ -97,7 +99,7 @@ average fluorescence over time is plotted as a kymograph
 
 ### Value
 
-1.  A dataframe timelapse containing the following variables on top of
+1.  A dataframe `timelapse` containing the following variables on top of
     the variables already in the input
 dataframe:
 
