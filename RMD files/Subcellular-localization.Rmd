@@ -6,23 +6,23 @@ output: github_document
 
 ## Go to:
 
-1. [createPlotlist](#createplotlist)
+1. [createPlotList](#createPlotList)
 2. [plotObjects](#plotobjects)
 3. [plotOverlay](#plotoverlay)
 4. [plotTrack](#plottrack)
 
-## createPlotlist
+## createPlotList
 
 *Function to create descriptive plots of spot localization per group of cells*
 
 ### Description
 
-createPlotlist() is a plotting function which combines detected fluorescent spot localization with mesh outline information to plot demographs, projections, histograms and a data summary in one go. These functions are all combined because they need similar data preparation. The idea is that after using this function, you have a good overview of the localization of your protein inside the cells. Sometimes this analysis can be enough to show where a protein localizes, but in other cases (when proteins are very mobile or localize heterogeneously, for instance), this may rather serve as a starting point for more detailed analysis. Therefore, the data generated to make these plots is also returned by the function.
+createPlotList() is a plotting function which combines detected fluorescent spot localization with mesh outline information to plot demographs, projections, histograms and a data summary in one go. These functions are all combined because they need similar data preparation. The idea is that after using this function, you have a good overview of the localization of your protein inside the cells. Sometimes this analysis can be enough to show where a protein localizes, but in other cases (when proteins are very mobile or localize heterogeneously, for instance), this may rather serve as a starting point for more detailed analysis. Therefore, the data generated to make these plots is also returned by the function.
 
 ### Usage
 
 ```{r, eval=F}
-createplotlist <- function(spotdata,
+createPlotList <- function(spotdata,
                             meshdata
                             groups=4,
                             colorpalette="GreenYellow",
@@ -62,7 +62,7 @@ Value | Description
 `$data_summary`	| a character vector, or when groups>1, a list of character vectors summarizing the most important data features of each size group and the full dataset.
 
 ### Note
-This function is meant to give an overview of the data. It is possible to modify each individual plot using ggplot commands or convert it to a plotly object using [ggplotly](https://www.rdocumentation.org/packages/plotly/versions/4.8.0/topics/ggplotly). Check the [tutorial on localization plotting](Plotting-spots-using-createPlotlist()) for examples.
+This function is meant to give an overview of the data. It is possible to modify each individual plot using ggplot commands or convert it to a plotly object using [ggplotly](https://www.rdocumentation.org/packages/plotly/versions/4.8.0/topics/ggplotly). Check the [tutorial on localization plotting](Plotting-spots-using-createPlotList()) for examples.
 
 ### References
 
@@ -75,20 +75,23 @@ These plotting functions were developed for:
 ```{r, warning=FALSE, message=FALSE}
 ##use data from example dataset
 library(bactMAP)
+
 ##1. detected peaks:
-SMC_peaks <- system.file("extdata", "SMC_peaks.txt", package = "bactMAP")
-SMC_extrP <- extr_ISBatch(SMC_peaks)
+peaks <- bactMAP::DnaX_tracks
+
 
 ##2. mesh outlines:
-SMC_morph <- system.file("extdata", "SMC_mesh.MAT", package="bactMAP")
-SMC_mesh <- extr_Morphometrics(SMC_morph)
+mesh <- bactMAP::DnaX_mesh
 
 
 ##create list of plots, ordered by length, grouped in 6 groups.
-GFPlist <- createPlotlist(SMC_extrP$spotframe, SMC_mesh$mesh, groups=6,  colorpalette="GreenYellow", AllPlot=T)
+GFPlist <- createPlotList(peaks, mesh, groups=6,  colorpalette="GreenYellow", AllPlot=T, showPlot=FALSE)
 
 #have a look at the "plottotal" plot
 plot(GFPlist$plottotal)
+
+#save PDF of the 6 grouped plots (qplots)
+ggplot2::ggsave(GFPlist$qplots, filename="GroupPlots.PDF")
 
 #see summary:
 GFPlist$data_summary$Full_dataset
@@ -96,7 +99,7 @@ GFPlist$data_summary$Full_dataset
 
 ## PlotObjects
 
-*Create plots similar to createPlotlist using intracellular object outlines instead of points.*
+*Create plots similar to createPlotList using intracellular object outlines instead of points.*
 
 ### Description
 
@@ -135,22 +138,18 @@ A [ggplot](http://r4ds.had.co.nz/) of cell and object projections showing the re
 #get objects & meshes from WT D39 cells stained with Van-FL, analyzed with oufti.
 
 library(bactMAP)
-
-VanFL <- system.file("extdata", "WT_obj.txt", package = "bactMAP")
-
-#extract data using extr_Oufti
-
-ex_VanFL <- extr_Oufti(VanFL, mag="100x_DVMolgen")
+objects <- VanFL_objWT
+meshes <- VanFL_meshWT
 
 #plot objects
 
-plotObjects(ex_VanFL$object_relative, ex_VanFL$mesh, groups=4, transparency=0.1)
+plotObjects(objects, meshes, groups=4, transparency=0.1)
 
-#change colors/layout
+#change colors/layout; this example requires the packages "ggdark" and "ggplot2"
 
 library(ggdark)
 library(ggplot2)
-plotObjects(ex_VanFL$object_relative, ex_VanFL$mesh, groups=4, transparency=0.1, cellcolor="grey40", objectcolor="magenta") + ggdark::dark_theme_minimal()
+plotObjects(objects, meshes, groups=4, transparency=0.1, cellcolor="grey40", objectcolor="magenta") + ggdark::dark_theme_minimal()
 ```
 
 ## PlotOverlay
@@ -205,15 +204,15 @@ Value | Description
 ```{r, warning=FALSE, message=FALSE}
 ##get data from BactMAP package
 #condition one: wild type
-WT <- system.file("extdata", "WT_obj.txt", package = "bactMAP")
+WT_objects <- VanFL_objWT
+WT_mesh <- VanFL_meshWT
+
 #condition 2: dmapZ
-DM <- system.file("extdata", "DmapZ_obj.txt", package="bactMAP")
+DM_objects <- VanFL_objDM
+DM_mesh <- VanFL_meshDM
 
-WT_extr <- extr_Oufti(WT, mag="100x_DVMolgen")
-DM_extr <- extr_Oufti(DM, mag="100x_DVMolgen")
-
-comboMesh <- combineDataframes(list(WT_extr$mesh, DM_extr$mesh), listofconditions=list("WildType", "DeltaMapZ"))
-comboObjects <- combineDataframes(list(WT_extr$object_relative, DM_extr$object_relative), listofconditions=list("WildType", "DeltaMapZ"))
+comboMesh <- combineDataframes(list(WT_mesh, DM_mesh), listofconditions=list("WildType", "DeltaMapZ"))
+comboObjects <- combineDataframes(list(WT_objects, DM_objects), listofconditions=list("WildType", "DeltaMapZ"))
 
 plotOverlay(meshdata=comboMesh$finalframe,
             objectdata=comboObjects$finalframe,
