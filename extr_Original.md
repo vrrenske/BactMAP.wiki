@@ -51,8 +51,8 @@ extr_OriginalCells(imdatframe, mesh)
 ## Examples
 
 ``` r
-#get tif
-TIFFfilepath <- system.file("extdata", "DnaX-GFP.TIF", package = "bactMAP"))
+#get tif - find examples in tutorial section
+TIFFfilepath <- file.choose()
 
 TIFFstack <- extr_OriginalStack(TIFFfilepath)
 
@@ -60,11 +60,11 @@ TIFFstack <- extr_OriginalStack(TIFFfilepath)
 bactMAP::plotRaw(TIFFstack, frameN=1)
 
 #get cell meshes
-Meshpath <- system.file("extdata", "DnaX-mesh.mat", package="bactMAP")
+Meshpath <- file.choose()
 meshes <- extr_Oufti(Meshpath)
 
 #combine cells & tiff
 extr_OriginalCells(TIFFstack, meshes$mesh)
 ```
 
-\[Package bactMAP version 0.0.1.1 \]
+
