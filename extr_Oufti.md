@@ -1,8 +1,9 @@
 _Function to upload Oufti meshes and spot localizations directly from .Mat, .TXT or .CSV files to R._
 
 ## Usage
+```r
 extr_Oufti(matfile, mag="No_PixelCorrection", phylo=FALSE)
-
+```
 ## Arguments
 
 **matfile**
