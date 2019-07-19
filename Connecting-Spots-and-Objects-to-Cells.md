@@ -112,15 +112,13 @@ An `object_relative` dataframe (see [`objects`](objects)).
 ## Examples
 
 ``` r
+
 #example data:
+WTmesh <- bactMAP::vanFL_meshWT
 
-WT <- system.file("extdata", "WT_obj.txt", package = "bactMAP")
+WTobjects <- bactMAP::vanFL_objWT
 
-#when this set is analyzed, objects are automatically connected to cells:
+#these objects are already connected to cells. but no harm in re-doing:
 
-WToutlist <- bactMAP::extr_Oufti(WT, mag="100x_DVMolgen")
-
-#however, we can re-do it using objectInBox if we want:
-
-WTbox <- objectInBox(WToutlist$objectframe, WToutlist$mesh, mag="100x_DVMolgen")
+WTbox <- objectInBox(WTobjects, WTmesh, mag="100x_DVMolgen")
 ```
