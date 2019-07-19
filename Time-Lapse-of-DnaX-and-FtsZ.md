@@ -7,8 +7,8 @@ visualize the movement of FtsZ and DnaX in a single cell in three
 different ways ([fig
 5A-C](#3-Figure-5A-C-movement-of-DnaX-and-FtsZ-in-a-single-cell)). Then
 we’ll investigate the general movement of DnaX over time in a larger
-time-lapse analysis (fig
-5D-H).**
+time-lapse analysis ([fig
+5D-H](#4-Custom-Analysis)).**
 
 -----
 
@@ -107,8 +107,8 @@ coordinates of each pixel, together with the intensity value and turns
 them into *dataframes*, one per image.
 
 ``` r
-FTSZ <- extr_OriginalStack("Fig4A-C/FTSZ.TIF")
-DNAX <- extr_OriginalStack("Fig4A-C/X.TIF")
+FTSZ <- extr_OriginalStack("Fig5A-C/FTSZ.TIF")
+DNAX <- extr_OriginalStack("Fig5A-C/X.TIF")
 ```
 
 #### The cell outlines
@@ -130,7 +130,7 @@ puttin `$mesh` behind my call.
 > to the list.
 
 ``` r
-myMesh <- extr_Oufti("Fig4A-C/20stl.mat", mag="100x_DVMolgen")$mesh
+myMesh <- extr_Oufti("Fig5A-C/20stl.mat", mag="100x_DVMolgen")$mesh
 ```
 
 #### The tracked fluorescence
@@ -148,9 +148,9 @@ coordinates). Since I only need the spotframe, I subset for this one by
 putting `$spotframe` behind my call.
 
 ``` r
-tracks_FtsZ <- extr_ISBatch("Fig4A-C/results_ftsztraj.csv")$spotframe
+tracks_FtsZ <- extr_ISBatch("Fig5A-C/results_ftsztraj.csv")$spotframe
 
-tracks_DnaX <- extr_ISBatch("Fig4A-C/Resultstraj_dnax.csv")$spotframe
+tracks_DnaX <- extr_ISBatch("Fig5A-C/Resultstraj_dnax.csv")$spotframe
 ```
 
 -----
@@ -539,7 +539,7 @@ phototoxicity.
 
 ### 4.1 Custom analysis - open the files
 
-In the folder “Fig4D-H” you can find the analysis of a 2 minute interval
+In the folder “Fig5D-H” you can find the analysis of a 2 minute interval
 time-lapse movie. I used
 [`SuperSegger`](https://github.com/wiggins-lab/SuperSegger/wiki) to
 track the cells and get the cell outlines, while I used
@@ -556,7 +556,7 @@ bit bigger than what we worked with before, this, for instance, is a
 time-lapse of 115 images.
 
 ``` r
-image_custom <- extr_OriginalStack("Fig4D-H/DnaX-GFP.tif")
+image_custom <- extr_OriginalStack("Fig5D-H/DnaX-GFP.tif")
 ```
 
 #### Import the cell tracks and outlines
@@ -573,7 +573,7 @@ to get the cell tracks and outlines.
 “timelapse=TRUE”.
 
 ``` r
-cells_custom <- extr_SuperSeggerCells("Fig4D-H/supseg", frames=1, mag="100x_DVMolgen", startframe=1, timelapse=TRUE)$mesh
+cells_custom <- extr_SuperSeggerCells("Fig5D-H/supseg", frames=1, mag="100x_DVMolgen", startframe=1, timelapse=TRUE)$mesh
 ```
 
     ## Loading required namespace: rgeos
@@ -965,8 +965,7 @@ more tutorials and function information, check out the rest of our
 ### References
 
 [Montero, P., & Vilar, J. (2014). TSclust: An R Package for Time Series
-Clustering. Journal of Statistical Software, 62(1), 1
-- 43.](https://www.jstatsoft.org/article/view/v062i01)
+Clustering. Journal of Statistical Software, 62(1), 1-43](https://www.jstatsoft.org/article/view/v062i01)
 
 [Paintdakhi, A., Parry, B., Campos, M., Irnov, I., Elf, J., Surovtsev,
 I., & Jacobs‐Wagner, C. (2016). Oufti: an integrated software package
