@@ -5,7 +5,7 @@
 ObjectJ detects a bounding box around each cell, which it uses to
 calculate spot localization, cell width and cell length along the medial
 axis. It is possible to save the bounding box points manually by
-defining them in the Columns section of the ObjectJ results. [Here](https://github.com/vrrenske/bactMAPdata/blob/master/objectJ_settings.ojj) you
+defining them in the Columns section of the ObjectJ results. [Here](objectJ_settings.ojj) you
 can download an ObjectJ Settings file where the bounding box columns are
 already created.
 
