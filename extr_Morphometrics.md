@@ -51,10 +51,13 @@ BMC Biol. 2017;15(1):17. Published 2017 Feb 21.
 ## Examples
 
 ``` r
-#Upload Morphometrics output from bactMAP example files
+#Upload Morphometrics output from bactMAP example files. 
+#Find example dataset in the pneumococcus folder of the 
+#localization dataset on veeninglab.com/bactmap
+
 library(bactMAP)
 
-Example_MM <-  system.file("extdata", "SMC_mesh.MAT", package="bactMAP")
+Example_MM <-  file.choose()
 Example_output <- extr_Morphometrics(Example_MM)
 
 #check output:
