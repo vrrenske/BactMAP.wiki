@@ -18,6 +18,12 @@ The number of xy frames (so not timepoints, just different locations!) imaged
 **mag**	
 magnification conversion factor name (which is part of [Pixels2um](https://github.com/vrrenske/BactMAP/wiki/pixels2um))
 
+**timelapse**
+default is `FALSE`. set to `TRUE` if you are analyzing a timelapse movie
+
+**startframe**
+default is `0`. set to `1` if your `xy`-locations start with `1`. 
+
 ## Value
 
 **cellList**	
