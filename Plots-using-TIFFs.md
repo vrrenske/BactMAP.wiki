@@ -76,10 +76,12 @@ combination of the three.
 
 ## Examples
 
-``` r
-#load TIF image from BactMAP examples
+Find more examples in the [localization tutorial](Localization) and the [segmentation comparison tutorial](Comparing-Segmentations)
 
-TIF_image <- system.file("extdata", "DnaX-GFP.tif", package = "bactMAP")
+``` r
+#load TIF image 
+
+TIF_image <- file.choose()
 
 #use extr_-function to turn into list of dataframes
 
@@ -89,7 +91,7 @@ TIF_df <- bactMAP::extr_OriginalStack(TIF_image)
 plotRaw(TIF_image)
 
 #zoom in and add title
-plotRaw(TIF_image, xrange=(c(200,500)), yrange=c(400,600)) + ggplot2::ggtitle("This is DnaX-GFP")
+plotRaw(TIF_image, xrange=(c(200,500)), yrange=c(400,600)) + ggplot2::ggtitle("This is a TIF image")
 ```
 
 # bactKymo()
@@ -210,27 +212,16 @@ Renske van Raaphorst
 
 ## Examples
 
-``` r
-#to plot a timelapse demograph of 1 cell:
+Find more examples in the [TimeLapse Tutorial](Time-Lapse-of-DnaX-and-FtsZ).
 
-timelapsedata <- extr_OriginalCells(TIFF_output, mesh_output)
-kymo_cell1 <- bactKymo(originalCells =timelapsedata, timeD=TRUE, sizeAV=TRUE, cells=1)
+``` r
+#to plot a timelapse demograph of 1 cell using the example set TurnedCell4:
+
+kymo_cell4 <- bactKymo(bactMAP::TurnedCell4, timeD=TRUE, sizeAV=TRUE)
 
 #to change the color scheme:
 OrangeHot <- getPalette("OrangeHot")
-kymo_cell1 + scale_fill_gradient2(low=OrangeHot[1], mid=OrangeHot[2], high=OrangeHot[3])
-
-#to plot a demograph of a group of cells: first get the data:
-groupofcells <-  system.file("extdata", "DnaX-GFP.tif", package = "bactMAP")
-#extract the tiff file
-TIFout <- extr_OriginalStack(groupofcells)
-#and also the mesh file
-Mesh <- extr_Oufti(system.file("extdata", "DnaX-mesh.mat", package="bactMAP")
-#combine:
-extractedcells <- extr_OriginalCells(TIFout, Mesh)
-
-#and the kymograph
-kymo <- bactKymo(extractedcells)
+kymo_cell4 + scale_fill_gradient2(low=OrangeHot[1], mid=OrangeHot[2], high=OrangeHot[3])
 ```
 # prepForKymo()
 
