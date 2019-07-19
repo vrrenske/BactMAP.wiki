@@ -1,8 +1,3 @@
-Plotting Spot Localization
-================
-Renske van Raaphorst
-May 23, 2018
-
 **In this tutorial, I will show you how to use `bactMAP` to get a quick,
 global view of the localization of intercellular proteins.**
 
