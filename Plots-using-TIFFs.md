@@ -110,7 +110,7 @@ When `timeD` is set to `TRUE`, `bactKymo()` makes kymographs of single
 cells. However, when ‘percDiv’ is set to true as well, bactKymo will
 make a kymograph of the average of all cell’s fluorescence over their
 length axis, binning cells by the moment of division they are in (see
-`perc_Division()`(Vizualizing-Time-Lapses)).
+[`perc_Division()`](Vizualizing-Time-Lapses)).
 
 Other settings which can be changes are the bin size (in how many groups
 is the average fluorescence intensity over the cell length calculated),
