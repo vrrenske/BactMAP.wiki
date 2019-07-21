@@ -4,6 +4,4 @@ This package is made to make it easier for microbiologists to combine and analys
 
 BactMAP uses ggplot to make visual summaries of the segmentation & fluorescence data, show the cell genealogy, plot protein trajectories in the cell and many other things. This can give you a quick overview of your data to make a decision on further analysis and custom visualization. 
 
-This Wiki will contain a manual and examples on how to use BactMAP. Navigate through the side bar to get started. 
-
-Note that the wiki is still in construction!
+This Wiki contains a manual, function documentation and examples on how to use BactMAP. Navigate through the side bar to get started. 
