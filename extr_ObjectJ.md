@@ -83,7 +83,7 @@ Frontiers in microbiology 6 (2015): 586.
 ## Examples
 
 ``` r
-  #Take ObjectJ file interactively. example in the "segmentation" dataset on veeninglab.com/bactmap
+  #Take ObjectJ file interactively. example in the "localization" dataset on veeninglab.com/bactmap
 
   #Using pipes:
   library(tidyverse)
