@@ -58,20 +58,15 @@ each object as a spot coordinate.
 ## Examples
 
 ``` r
-##Take Oufti output from bactMAP package:
+#take VanFL object data from https://veeninglab.com/f/example_datasets.zip
+load("VanFL_objWT.rda")
 
-VanFL <- system.file("extdata", "WT_obj.txt", package = "bactMAP")
-
-##extract data using extr_Oufti
-
-ex_VanFL <- extr_Oufti(VanFL, mag="100x_DVMolgen")
-
-summary(ex_VanFL)
+summary(VanFL_objWT.rda)
 ```
-
     ##                 Length Class      Mode   
     ## cellList        14     data.frame list   
     ## mesh            19     data.frame list   
     ## objectframe      7     data.frame list   
     ## pixel2um         1     -none-     numeric
     ## object_relative 16     data.frame list
+
