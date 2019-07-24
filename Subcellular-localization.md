@@ -91,15 +91,18 @@ E5959-E5968.](\(https://www.pnas.org/content/early/2017/06/30/1620608114\))
 ### Examples
 
 ``` r
-##use data from example dataset
+##use data from example dataset: https://veeninglab.com/f/example_datasets.zip
 library(bactMAP)
 
+load("DnaX_tracks.rda")
+load("DnaX_mesh.rda")
+
 ##1. detected peaks:
-peaks <- bactMAP::DnaX_tracks
+peaks <- DnaX_tracks
 
 
 ##2. mesh outlines:
-mesh <- bactMAP::DnaX_mesh
+mesh <- DnaX_mesh
 
 
 ##create list of plots, ordered by length, grouped in 6 groups.
@@ -187,8 +190,13 @@ length.
 
 ``` r
 #get objects & meshes from WT D39 cells stained with Van-FL, analyzed with oufti.
+#downlaod example dataset from https://veeninglab.com/f/example_datasets.zip
 
 library(bactMAP)
+
+load("VanFL_objWT.rda")
+load("VanFL_meshWT.rda")
+
 objects <- VanFL_objWT
 meshes <- VanFL_meshWT
 
