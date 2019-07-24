@@ -9,7 +9,7 @@ program                       | detects:                                        
 [ObjectJ](https://sils.fnwi.uva.nl/bcb/objectj/)         | <ul><li>cell bounding box</li></ul>  | [extr_ObjectJ](https://github.com/vrrenske/BactMAP/wiki/extr_ObjectJ)() |
 [Morphometrics](https://simtk.org/projects/morphometrics)  | <ul><li>cell meshes</li><li>objects</li></ul> | [extr_Morphometrics()](https://github.com/vrrenske/BactMAP/wiki/extr_Morphometrics) |
 [MicrobeJ](www.microbej.org)  | <ul><li>cell meshes</li><li>spots</li><li>objects</li></ul> | [extr_MicrobeJ()](https://github.com/vrrenske/BactMAP/wiki/extr_MicrobeJ) |
-Custom import from other program | <ul><li>cell meshes</li><li>spots</li><li>objects</li></ul> | [extr_Meshes()](extr_Meshes), [extr_Spots()](extr_Spots) and [extr_Objects()](extr_Objects) |
+Custom import from other program | <ul><li>cell meshes</li><li>spots</li><li>objects</li></ul> | [extr_Meshes()](extr_Meshes), [extr_Spots()](extr_Spots) |
 
 
 ## Data from spot detection
