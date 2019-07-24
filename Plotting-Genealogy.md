@@ -32,17 +32,19 @@ library(bactMAP)
 ## 2.1 Get the tutorial data
 
 If you want to run this tutorial using example data, you can load the
-[“ssbB”-datasets](treedata) which are saved inside BactMAP. To get
-more information on the biological meaning of the dataset, check the
-[documentation](treedata) or type `?bactMAP::ssbB_meanfluo` and
-`?bactMAP::ssbB_phylos` in the Rstudio console.
+[“ssbB”-datasets](treedata) which are saved [here](https://veeninglab.com/f/example_datasets.zip). 
+To get more information on the biological meaning of the dataset, check the
+[documentation](Example-Datasets-in-BactMAP).
 
-To load the datasets, type the following in the console:
+To load the datasets, download and unzip ["example_datasets.zip"](https://veeninglab.com/f/example_datasets.zip).
+Set your path to the folder where you saved your downloaded files (for instance, using `setwd("Path/to/your/folder")`).
+
+Now, open the following files:
 
 ``` r
-myTreeDF <- ssbB_meanfluo
-myTreePhylo <- ssbB_phylos
-myTreeNetwork <- ssbB_network
+myTreeDF <- load("ssbB_meanfluo.Rda")
+myTreePhylo <- load("ssbB_phylos.Rda")
+myTreeNetwork <- load("ssbB_network.Rda")
 ```
 
 ## 2.2 Import your own data from SuperSegger
