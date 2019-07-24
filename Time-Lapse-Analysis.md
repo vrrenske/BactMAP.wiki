@@ -40,10 +40,13 @@ time.
 ### Examples
 
 ``` r
-##In BactMAP, the raw data of one cell is saved as "TurnedCell4":
+##In the BactMAP example dataset ( for download see https://veeninglab.com/bactmap), 
+##the raw data of one cell is saved as "TurnedCell4":
+
+load("TurnedCell4.rda")
 
 #to plot a left-right tower:
-plotCellsTime(bactMAP::TurnedCell4, updown=F, viridisoption="inferno", minf=1, maxf=10)
+plotCellsTime(TurnedCell4, updown=F, viridisoption="inferno", minf=1, maxf=10)
 ```
 
     ## [[1]]
@@ -130,14 +133,16 @@ dataframe:
 
 The example below doesn’t have much biological meaning, since this data
 doesn’t contain many complete cell cycles. It runs fast though and is
-available within the bactMAP package is it is easy to try the function
-out\!
+available through the [example folder](https://veeninglab.com/f/example_datasets.zip)
+so it is easy to try the function out\!
 
 If you’re interested in something more complex, check out our examples
 and tutorials, where I go through some larger datasets.
 
 ``` r
-percD <- perc_Division(bactMAP::FtsZ_tracks)
+#load example dataset 
+load("FtsZ_tracks.rda")
+percD <- perc_Division(FtsZ_tracks)
 
 percD$plot_avgrowth
 ```
@@ -215,9 +220,12 @@ Yu.](https://yulab-smu.github.io/treedata-book/)
 #library(ggtree)
 #library(ggplot2)
 
-#load example data from bactMAP package
-myTreeData <- bactMAP::ssbB_phylos
-myFluoData <- bactMAP::ssbB_meanfluo
+#load example data from bactMAP examples (https://veeninglab.com/f/example_datasets.zip)
+load("ssbB_phylos.Rda")
+load("ssbB_meanfluo.Rda")
+
+myTreeData <- ssbB_phylos
+myFluoData <- ssbB_meanfluo
 
 #plot Tree with attributes
 plotTreeBasic(myTreeData, myFluoData) +
