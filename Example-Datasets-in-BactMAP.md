@@ -2,8 +2,9 @@ Example Datasets in BactMAP
 ================
 
 *For beginning users to be able to play around with the plotting
-functions of BactMAP, I included two example datasets inside the R
-package. These sets are the [`ssbB-set`](#the-ssbb-set)(kindly donated
+functions of BactMAP, I saved three example datasets in in a folder
+you can download [here](https://veeninglab.com/f/example_datasets.zip). 
+These sets are the [`ssbB-set`](#the-ssbb-set)(kindly donated
 by my colleague [Arnau](http://orcid.org/0000-0002-0829-511X)), the
 [`dnaX/ftsZ-set`](#the-dnaxftsz-set) and the [‘Van-FL
 dataset’](#the-Van-FL-dataset). Below you can find the documentation:*
@@ -27,7 +28,7 @@ genealogy](Plotting-Genealogy) to see the `ssbB-set` in action.
 ### Usage
 
 ``` r
-bactMAP::ssbB_meanfluo
+load("ssbB_meanfluo.rda")
 ```
 
 ### Format
@@ -61,7 +62,7 @@ Nature communications 8.1 (2017): 854.
 ### Example
 
 ``` r
-summary(bactMAP::ssbB_meanfluo)
+summary(ssbB_meanfluo)
 ```
 
     ##       node             cell           birth           death     
@@ -101,8 +102,8 @@ summary(bactMAP::ssbB_meanfluo)
 
 ### Usage
 
-``` r
-bactMAP::ssbB_phylos
+``` 
+load("ssbB_phylos.rda")
 ```
 
 ### Format
@@ -137,7 +138,7 @@ summary(bactMAP::ssbB_phylos)
 ### Usage
 
 ``` r
-bactMAP::ssbB_network
+load("ssbB_network.rda")
 ```
 
 ### Format
@@ -171,7 +172,7 @@ library(igraph)
     ##     union
 
 ``` r
-summary(bactMAP::ssbB_network)
+summary(ssbB_network)
 ```
 
     ## IGRAPH 431b225 DN-- 198 197 -- 
@@ -180,7 +181,7 @@ summary(bactMAP::ssbB_network)
     ## | (e/n), child1 (e/n), child2 (e/n)
 
 ``` r
-plot(bactMAP::ssbB_network)
+plot(ssbB_network)
 ```
 
 ![](Example-Datasets-in-BactMAP_files/figure-gfm/unnamed-chunk-6-1.png)<!-- -->
@@ -209,7 +210,7 @@ BactMAP using [`extr_Oufti()`](extr_Oufti).**
 ### Usage
 
 ``` r
-bactMAP::DnaX_mesh
+load("DnaX_mesh.rda")
 ```
 
 ### Format
@@ -250,7 +251,7 @@ E5959-E5968.
 ### Example
 
 ``` r
-summary(bactMAP::DnaX_mesh)
+summary(DnaX_mesh)
 ```
 
     ##        X                Y               cell           frame       
@@ -305,9 +306,8 @@ retrieved by importing ISBatch output using
 ### Usage
 
 ``` r
-bactMAP::DnaX_tracks
-
-bactMAP::FtsZ_tracks
+load("DnaX_tracks.rda")
+load("FtsZ_tracks.rda")
 ```
 
 ### Format
@@ -339,7 +339,7 @@ E5959-E5968.
 ### Examples
 
 ``` r
-summary(bactMAP::DnaX_tracks)
+summary(DnaX_tracks)
 ```
 
     ##        x                y             frame             cell      
@@ -365,7 +365,7 @@ summary(bactMAP::DnaX_tracks)
     ##  Max.   :45.96   Max.   :102.00    Max.   :15.994000
 
 ``` r
-summary(bactMAP::FtsZ_tracks)
+summary(FtsZ_tracks)
 ```
 
     ##        x                y              frame             cell      
@@ -401,7 +401,7 @@ is included in this dataframe.**
 ### Usage
 
 ``` r
-bactMAP::TurnedCell4
+load("TurnedCell4.rda")
 ```
 
 ### Format
@@ -435,7 +435,7 @@ E5959-E5968.
 ### Example
 
 ``` r
-bactMAP::bactKymo(bactMAP::TurnedCell4, timeD=TRUE, sizeAV=TRUE, mag="100x_DVMolgen")
+bactMAP::bactKymo(TurnedCell4, timeD=TRUE, sizeAV=TRUE, mag="100x_DVMolgen")
 ```
 
     ## [[1]]
@@ -490,7 +490,7 @@ For more examples, see
 [`plotObjects()`](Subcellular-localization#plotobjects)
 
 ``` r
-summary(bactMAP::VanFL_objWT)
+summary(VanFL_objWT)
 ```
 
     ##      frame            cell         max.length        obnum      
@@ -535,7 +535,7 @@ summary(bactMAP::VanFL_objWT)
     ##  NA's   :26
 
 ``` r
-bactMAP::plotRaw(meshdata=bactMAP::VanFL_meshWT)
+bactMAP::plotRaw(meshdata=VanFL_meshWT)
 ```
 
 ![](Example-Datasets-in-BactMAP_files/figure-gfm/unnamed-chunk-14-1.png)<!-- -->
@@ -572,7 +572,7 @@ For more examples, see
 [`plotOverlay()`](Subcellular-localization#plotoverlay)
 
 ``` r
-summary(bactMAP::VanFL_objDM)
+summary(VanFL_objDM)
 ```
 
     ##      frame             cell         max.length        obnum      
@@ -617,7 +617,7 @@ summary(bactMAP::VanFL_objDM)
     ##  NA's   :51
 
 ``` r
-bactMAP::plotRaw(meshdata=bactMAP::VanFL_meshDM)
+bactMAP::plotRaw(meshdata=VanFL_meshDM)
 ```
 
 ![](Example-Datasets-in-BactMAP_files/figure-gfm/unnamed-chunk-16-1.png)<!-- -->
