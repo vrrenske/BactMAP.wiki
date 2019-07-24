@@ -350,13 +350,16 @@ location and shape over time.
 ### Examples
 
 ``` r
-  ##Get example data from bactMAP package
+  ##Get example data: https://veeninglab.com/f/example_datasets.zip
+  
+  load("FtsZ_tracks.rda")
+  load("DnaX_mesh.rda")
 
   ##tracked FtsZ
-  FtsZ <- bactMAP::FtsZ_tracks
+  FtsZ <- FtsZ_tracks
 
   ##and corresponding meshes
-  meshes <- bactMAP::DnaX_mesh
+  meshes <- DnaX_mesh
 
   #plot FtsZ on length axis/time
   plotTracks(meshdata=meshes, spotdata=FtsZ_tracks, dimension="length", mag="100x_DVMolgen", tracks=TRUE, cell=4)
