@@ -11,10 +11,11 @@ trees, this set is called the *phylogeny*-set. It includes:
 `Phylo` is a phylo object (see the [`ape`](http://ape-package.ird.fr/)
 package for more information) containing the information on which cell
 relates to which, and how long the lifetime of each cell is. An example
-package given in bactMAP is `ssbB_phylos`:
+package you can download [here](https://veeninglab.com/f/example_datasets.zip) is `ssbB_phylos`:
 
 ``` r
-summary(bactMAP::ssbB_phylos)
+load("ssbB_phylos.Rda")
+summary(ssbB_phylos)
 ```
 
     ##             Length Class  Mode     
@@ -32,10 +33,12 @@ summary(bactMAP::ssbB_phylos)
 as an [`igraph`](https://igraph.org/redirect.html), making it compatible
 with network plotting packages as
 [`ggraph`](https://www.data-imaginist.com/2017/ggraph-introduction-layouts/).
-An example of a network dataset is given inside bactMAP and is named
-`ssbB_network`:
+An example of a network dataset in the example datasets folder of bactMAP (download [here](https://veeninglab.com/f/example_datasets.zip) and is named
+`ssbB_network.Rda`:
 
 ``` r
+load("ssbB_network.Rda")
+
 library(igraph)
 ```
 
@@ -65,9 +68,10 @@ genealogy identifiers (`node`, `parent`, `nodelabel`, `edgelength`).
 This makes it possible to plot the data attributes on top of genealogy
 trees using
 [`ggtree`](https://bioconductor.org/packages/devel/bioc/vignettes/ggtree/inst/doc/ggtree.html).
-An example dataset retrieved using SuperSegger is saved inside bactMAP:
+An example dataset retrieved using SuperSegger is saved  in the [example folder](https://veeninglab.com/f/example_datasets.zip) of BactMAP:
 
 ``` r
+load("ssbB_meanfluo.rda")
 summary(bactMAP::ssbB_meanfluo)
 ```
 
