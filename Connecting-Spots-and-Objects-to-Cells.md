@@ -69,11 +69,15 @@ frames:
 ## Examples
 
 ``` r
+#use example datasets from veeninglab.com/bactmap
+load("DnaX_tracks.rda")
+load("DnaX_mesh.rda")
+
 ##get spot data from ISBatch
-spots <- bactMAP::DnaX_tracks
+spots <- DnaX_tracks
 
 ##get mesh data from Oufti
-mesh <- bactMAP::DnaX_mesh
+mesh <- DnaX_mesh
 
 ##get relative spot and mesh locations
 outlist <- spotsInBox(spots, mesh, Xm="x", Ym="y")
@@ -113,10 +117,14 @@ An `object_relative` dataframe (see [`objects`](objects)).
 
 ``` r
 
-#example data:
-WTmesh <- bactMAP::vanFL_meshWT
+#example data (https://veeninglab.com/bactmap):
 
-WTobjects <- bactMAP::vanFL_objWT
+load("VanFL_meshWT.rda")
+load("VanFL_objWT.rda")
+
+WTmesh <- vanFL_meshWT
+
+WTobjects <- vanFL_objWT
 
 #these objects are already connected to cells. but no harm in re-doing:
 
