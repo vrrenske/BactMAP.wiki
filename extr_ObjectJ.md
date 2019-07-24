@@ -83,12 +83,12 @@ Frontiers in microbiology 6 (2015): 586.
 ## Examples
 
 ``` r
-  #Take ObjectJ file from R package environment
+  #Take ObjectJ file interactively. example in the "segmentation" dataset on veeninglab.com/bactmap
 
   #Using pipes:
   library(tidyverse)
 
-  ObjectJ_output <- system.file("extdata", "bsubtilis_box.txt", package="bactMAP") %>% extr_ObjectJ()
+  ObjectJ_output <- file.choose() %>% extr_ObjectJ()
 
   #check summary
   ObjectJ_output %>% summary()
