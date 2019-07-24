@@ -212,12 +212,13 @@ Renske van Raaphorst
 
 ## Examples
 
-Find more examples in the [TimeLapse Tutorial](Time-Lapse-of-DnaX-and-FtsZ).
+Find more examples in the [TimeLapse Tutorial](Time-Lapse-of-DnaX-and-FtsZ). In the [example dataset folder](https://veeninglab.com/f/example_datasets.zip) you can find the file "TurnedCell4.Rda" which is used below:
 
 ``` r
-#to plot a timelapse demograph of 1 cell using the example set TurnedCell4:
+#to plot a timelapse demograph of 1 cell using the example set TurnedCell4 :
+load("TurnedCell4.Rda")
 
-kymo_cell4 <- bactKymo(bactMAP::TurnedCell4, timeD=TRUE, sizeAV=TRUE)
+kymo_cell4 <- bactKymo(TurnedCell4, timeD=TRUE, sizeAV=TRUE)
 
 #to change the color scheme:
 OrangeHot <- getPalette("OrangeHot")
