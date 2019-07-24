@@ -270,7 +270,14 @@ plots:
 ### Examples
 
 ``` r
-##get data from BactMAP package
+
+##get data from BactMAP examples: https://veeninglab.com/f/example_datasets.zip
+
+load("VanFL_objWT.rda")
+load("VanFL_objDM.rda")
+load("VanFL_meshWT.rda")
+load("VanFL_meshDM.rda")
+
 #condition one: wild type
 WT_objects <- VanFL_objWT
 WT_mesh <- VanFL_meshWT
