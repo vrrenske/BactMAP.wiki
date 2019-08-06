@@ -16,7 +16,7 @@ myHeatmap_changedColors <- myHeatmap + scale_fill_viridis("Magma")
 There are many scales and options within ggplot2. Check options for heatmaps [here](https://ggplot2.tidyverse.org/reference/scale_gradient.html) and more general information about using colors in ggplot2 [here.](http://www.cookbook-r.com/Graphs/Colors_(ggplot2)/)
 
 ## Choosing discrete color scales
-The CUD colorblind-friendly palette is saved in bactMAP. To get the hex codes of the CUD color palette, type the following command:
+The CUD colorblind-friendly palette is saved in BactMAP. To get the hex codes of the CUD color palette, type the following command:
 
 ``` r 
 colorsCUD()
