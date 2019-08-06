@@ -66,8 +66,8 @@ Download the tutorial datasets
 save the files.
 
 > Check the documentation of the *Staphylococcus aureus* subset
-> [here](comparing-segmentations-1) and the *Streptococcus pneumoniae*
-> subset [here](comparing-segmentations-2).
+> [here](Comparing-Segmentations-of-Staphylococcus-aureus) and the *Streptococcus pneumoniae*
+> subset [here](Comparing-Segmentations-of-Streptococcus-pneumoniae).
 
 Now set your working directory to the folder where you saved the
 tutorial files (or where your own files are).
@@ -134,7 +134,7 @@ dataframe with the variables *x*, *y* and *values*, where *x*/*y* are
 the coordinates of each pixel and *values* is the grayscale value of
 that *TIFF*. Instead of a single image, you can also upload TIFF stacks
 using `extr_OriginalStack()`, but no multi-channel hyperstacks. To see
-if the *TIFF* made it into R the right way, we can use bactMAP’s
+if the *TIFF* made it into R the right way, we can use BactMAP’s
 [`plotRaw()`](https://github.com/vrrenske/BactMAP/wiki/Plots-using-TIFFs#plotraw)
 to display the *TIFF* file.
 
@@ -739,6 +739,6 @@ summarytools::view(descriptionMax_um)
 ### 7.3 Feedback
 
 If you have any questions, requests or comments, please leave a message
-at the [issues page of the bactMAP development
+at the [issues page of the BactMAP development
 page](https::/github.com/vrrenske/BactMAP/issues) or send me a
-[message](mailto:renske.vanraaphorst@unil.ch)
+[message](mailto:renske.vanraaphorst@unil.ch).
