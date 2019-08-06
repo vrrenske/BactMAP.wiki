@@ -2,15 +2,15 @@ Phylogeny
 ================
 
 When the cell ancestry is tracked by Oufti or SuperSegger, BactMAP
-creates a set of data types describing this. Since the way of describing
+creates a set of data types describing this. Since the method of describing
 ancestry (through “nodes”, “clades” and “edges”) comes from phylogenetic
 trees, this set is called the *phylogeny*-set. It includes:
 
 ## Phylo
 
 `Phylo` is a phylo object (see the [`ape`](http://ape-package.ird.fr/)
-package for more information) containing the information on which cell
-relates to which, and how long the lifetime of each cell is. An example
+package for more information) containing the information on how cells
+relates to each other and how long the lifetime of each cell is. An example
 package you can download [here](https://veeninglab.com/f/example_datasets.zip) is `ssbB_phylos`:
 
 ``` r
