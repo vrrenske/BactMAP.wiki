@@ -37,9 +37,7 @@ combineDataframes(listofdataframes, listofconditions, listofchannels)
   - **originaldata** the input list of dataframes with columns
     “condition” and/or “channel” added
 
-## Author(s)
 
-Renske van Raaphorst
 
 ## Examples
 
