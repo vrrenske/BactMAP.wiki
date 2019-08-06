@@ -82,8 +82,7 @@ cells are segmented using
 [morphometrics](https://simtk.org/projects/morphometrics).
 
 To import the morphometric cell countours
-*MK387\_phase\_18-Apr-2019\_CONTOURS.mat*, run the
-following:
+*MK387\_phase\_18-Apr-2019\_CONTOURS.mat*, run the command below. Rstudio will probably ask you to install the package `R.matlab`, which is necessary for opening Matlab files.
 
 ``` r
 mesh_Pneumo <- extr_Morphometrics("s_pneumo/MK387_phase_18-Apr-2019_CONTOURS.mat", mag="100x_FRAP")
@@ -131,6 +130,9 @@ of *B. subtilis*, GFP for *S. aureus* and *S. pneumoniae*) to see
 whether the detection of spots & cell segmentation worked out well. For
 this, we’ll import the *.tiff*
 stacks:
+
+> For `extr_OriginalStack()` to work, you will be asked to install the packages
+`tiff` and `raster`.
 
 ``` r
 stack_Bacillus <- extr_OriginalStack("bacillus_subtilis/bacillus_RFP.tif")
@@ -257,7 +259,7 @@ function can:
     creates a `spots_relative` dataset with the relative spot
     localization
 
-2)plot the relative localization over cell width, length and both
+2)  plot the relative localization over cell width, length and both
 
 3)  group the cells into *n* groups and plot cell projections and
     localization histograms of each group.
