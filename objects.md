@@ -45,28 +45,7 @@ added:
 | `max_um`     | `max.length` in micron                                                                                                      |
 | `maxwum`     | `max.width` in micron                                                                                                       |
 
-## Details
+## Details & Examples
 
-An example of an object dataframe can be taken from the bactMAP package.
-How is shown in “examples” below. You can find examples of plotting
-objects in the plot section of this wiki. Except from plotting objects,
-you can also give an `object_relative` dataframe to
-[createPlotlist](Subcellular-localization#createplotlist). There it will
-treat each object as a spot, taking the mid-points \[`Dum`,`Lmid`\] of
-each object as a spot coordinate.
-
-## Examples
-
-``` r
-#take VanFL object data from https://veeninglab.com/f/example_datasets.zip
-load("VanFL_objWT.rda")
-
-summary(VanFL_objWT.rda)
-```
-    ##                 Length Class      Mode   
-    ## cellList        14     data.frame list   
-    ## mesh            19     data.frame list   
-    ## objectframe      7     data.frame list   
-    ## pixel2um         1     -none-     numeric
-    ## object_relative 16     data.frame list
+Find an example of an object dataframe including a detailed description [here](https://github.com/vrrenske/BactMAP/wiki/Example-Datasets-in-bactMAP#the-Van-FL-dataset).
 
