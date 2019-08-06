@@ -1,7 +1,7 @@
 ## Download dataset
 
 Download a *.zip* of this collection
-[here](https://veeninglab.com/f/comparing-segmentations.zip). The
+[here](https://veeninglab.com/f/comparing-segmentation.zip). The
 dataset described here can be found in the folder **FigS1**.
 
 ## Do the tutorial
