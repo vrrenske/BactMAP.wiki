@@ -4,7 +4,7 @@
 ## Description
 
 Functions to check the pixel to micron conversion factors loaded into
-bactMAP and to add new conversion factors. The new conversion factors
+BactMAP and to add new conversion factors. The new conversion factors
 will be saved throughout the running R session.
 
 ## Usage
@@ -40,9 +40,6 @@ item is the numeric conversion factor.
 If you don’t know your pixel conversion factor, open your original
 images in FIJI/ImageJ and check the Properties of the image.
 
-## Author(s)
-
-Renske van Raaphorst
 
 ## Examples
 
