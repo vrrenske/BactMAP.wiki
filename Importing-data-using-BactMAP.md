@@ -1,12 +1,12 @@
 ## Data from segmentation programs
 
-Depending on the input program and the type of analysis done, the output of the extr_-functions is a list of datasets. The programs, what detection features are imported into bactMAP and the functions to import the data are listed below:
+Depending on the input program and the type of analysis done, the output of the `extr_`-functions is a list of datasets. The programs along with the names of their detection features imported into bactMAP and the functions to import the data are listed below:
 
-program                       | detects:                                                                        | function:                                                      |                     
+program                       | detects                                                                        | function                                                      |                     
 ----------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------ 
 [Oufti](www.oufti.org)        | <ul><li>cell meshes</li><li>spots</li><li>objects</li><li>genealogy</li></ul>| [extr_Oufti()](https://github.com/vrrenske/BactMAP/wiki/extr_Oufti) |
 [SuperSegger](https://github.com/wiggins-lab/SuperSegger/wiki) | <ul><li>cell meshes</li><li>spots</li><li>genealogy</li></ul> | [extr_SuperSeggerClist and extr_SuperSeggerCells](https://github.com/vrrenske/BactMAP/wiki/extr_SuperSeggerCells-and-extr_SuperSeggerClist) |
-[ObjectJ](https://sils.fnwi.uva.nl/bcb/objectj/)         | <ul><li>cell bounding box</li></ul>  | [extr_ObjectJ](https://github.com/vrrenske/BactMAP/wiki/extr_ObjectJ)() |
+[ObjectJ](https://sils.fnwi.uva.nl/bcb/objectj/)         | <ul><li>cell bounding box</li></ul>  | [extr_ObjectJ()](https://github.com/vrrenske/BactMAP/wiki/extr_ObjectJ) |
 [Morphometrics](https://simtk.org/projects/morphometrics)  | <ul><li>cell meshes</li><li>objects</li></ul> | [extr_Morphometrics()](https://github.com/vrrenske/BactMAP/wiki/extr_Morphometrics) |
 [MicrobeJ](www.microbej.org)  | <ul><li>cell meshes</li><li>spots</li><li>objects</li></ul> | [extr_MicrobeJ()](https://github.com/vrrenske/BactMAP/wiki/extr_MicrobeJ) |
 Custom import from other program | <ul><li>cell meshes</li><li>spots</li><li>objects</li></ul> | [extr_Meshes()](extr_Meshes), [extr_Spots()](extr_Spots) |
@@ -14,7 +14,7 @@ Custom import from other program | <ul><li>cell meshes</li><li>spots</li><li>obj
 
 ## Data from spot detection
 
-Now, only the peak fitter and tracker output data from ISBatch are standardly importable in BactMAP. Other spot tracking output can be imported from .CSV or .TXT using *extr_Spots**.
+Now, only the peak fitter and tracker output data from ISBatch are standardly importable in BactMAP. Other spot tracking output can be imported from .CSV or .TXT using `extr_Spots`.
 
 program                                             | function:
 --------------------------------------------------- | -----------------------------------------------------------------------
