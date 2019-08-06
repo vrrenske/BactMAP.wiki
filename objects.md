@@ -6,7 +6,7 @@
 
 ## Usage
 
-These dataframes can be used in various of the bactMAP functions:
+These dataframes can be used in various of the BactMAP functions:
 [plotTracks](Subcellular-localization#plottracks),
 [plotObjects](Subcellular-localization#plotobjects),
 [plotOverlay](Subcellular-localization#plotoverlay) &
