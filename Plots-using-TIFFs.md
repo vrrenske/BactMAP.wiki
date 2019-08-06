@@ -9,7 +9,7 @@ Go to:
 3. [`prepForKymo()`](#prepforkymo)
 
 The functions below use the original TIFF images (or stacks) imported
-into bactMAP using [`extr_OriginalStack()`](extr_Original) combined with cell outline
+into BactMAP using [`extr_OriginalStack()`](extr_Original) combined with cell outline
 data, spot data and/or object data. [`plotRaw()`](#plotraw) is primarily meant to
 explore the segmentation output, while [`bactKymo()`](#bactkymo) can serve to quickly
 observe time-lapse data of single-cells or to make demographs of cells
