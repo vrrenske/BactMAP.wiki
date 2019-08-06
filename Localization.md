@@ -1,4 +1,4 @@
-**In this tutorial, I will show you how to use `bactMAP` to get a quick,
+**In this tutorial, I will show you how to use `BactMAP` to get a quick,
 global view of the localization of intercellular proteins.**
 
 -----
@@ -26,7 +26,7 @@ prompted when you use these specific functions.
 
 ## Data Import
 
-In this tutorial, we will recreate figure 3 from our preprint on bactMAP
+In this tutorial, we will recreate figure 3 from our preprint on BactMAP
 (link will follow). For this, we use data generated with
 [`Morphometrics`](https://simtk.org/projects/morphometrics),
 [`ObjectJ`](https://sils.fnwi.uva.nl/bcb/objectj/) and
@@ -36,7 +36,7 @@ All data you need is available on our [web
 page](veeninglab.com/bactmap). Download the datasets you need for this
 tutorial [here](veeninglab.com/bactmap/download-localization).
 
-[If you want to do this tutorial using your own data, check bactMAP’s
+[If you want to do this tutorial using your own data, check BactMAP’s
 import functions
 here.](https://github.com/vrrenske/BactMAP/wiki/Importing-data-using-BactMAP)
 
@@ -321,7 +321,7 @@ different outputs of the PlotList.
 
 ## Modify your plots
 
-For the figures in the paper describing bactMAP, I decided to use the
+For the figures in the paper describing BactMAP, I decided to use the
 [viridis color
 palettes](https://cran.r-project.org/web/packages/viridis/vignettes/intro-to-viridis.html)
 for all heatmap plots. Luckily, it’s quite easy to modify the colors of
@@ -423,7 +423,5 @@ documentation on the [wiki](Home) and beyond:
 
 3.  [Saving your plots](Saving-Data)
 
-4.  [Modify your plots using ggplot2](Modify-your-plots-using-ggplot2)
-
-5.  [Introduction to data visualization using
+4.  [Introduction to data visualization using
     ggplot2](https://r4ds.had.co.nz/data-visualisation.html#aesthetic-mappings)
