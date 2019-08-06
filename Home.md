@@ -6,4 +6,4 @@ BactMAP uses ggplot to make visual summaries of the segmentation & fluorescence 
 
 This Wiki contains a manual, function documentation and examples on how to use BactMAP. Navigate through the side bar to get started. 
 
-![](https://github.com/vrrenske/BactMAP/tree/master/vignettes/overview4.jpg)
+![](https://raw.githubusercontent.com/vrrenske/BactMAP/master/vignettes/overview4.jpg)
