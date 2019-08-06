@@ -28,7 +28,7 @@ Holsappel, S., & Veening, J. W. (2018). High-resolution analysis of the
 pneumococcal transcriptome under a wide range of infection-relevant
 conditions. Nucleic acids research, 46(19), 9990-10006.) until OD 0.2,
 after which it was re-inoculated in fresh C+Y medium and allowed to grow
-for one hour. The cells were immobilized on 1.2% agarose in PBS and
+for one hour. The cells were immobilized on 1.2% acryl amide in PBS and
 brought to the microscope. The cells were imaged every 20 seconds for
 one hour in 30 degrees, using a 488 nm and a 568 nm laser in HiLo mode
 on a Deltavision Elite WideField microscope.
