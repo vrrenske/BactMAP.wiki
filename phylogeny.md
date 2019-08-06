@@ -33,7 +33,7 @@ summary(ssbB_phylos)
 as an [`igraph`](https://igraph.org/redirect.html), making it compatible
 with network plotting packages as
 [`ggraph`](https://www.data-imaginist.com/2017/ggraph-introduction-layouts/).
-An example of a network dataset in the example datasets folder of bactMAP (download [here](https://veeninglab.com/f/example_datasets.zip) and is named
+An example of a network dataset in the example datasets folder of BactMAP (download [here](https://veeninglab.com/f/example_datasets.zip) and is named
 `ssbB_network.Rda`:
 
 ``` r
