@@ -24,7 +24,7 @@ version directly from my github page.
 #install.packages("devtools")
 
 #otherwise, immediately run:
-devtools::install_github("vrrenske/shinyspots")
+devtools::install_github("vrrenske/bactmap")
 
 library(bactMAP)
 ```
@@ -42,9 +42,13 @@ Set your path to the folder where you saved your downloaded files (for instance,
 Now, open the following files:
 
 ``` r
-myTreeDF <- load("ssbB_meanfluo.Rda")
-myTreePhylo <- load("ssbB_phylos.Rda")
-myTreeNetwork <- load("ssbB_network.Rda")
+load("ssbB_meanfluo.RDA")
+load("ssbB_phylos.RDA")
+load("ssbB_network.RDA")
+
+myTreeDF <- ssbB_meanfluo
+myTreeNetwork <- ssbB_network
+myTreePhylo <- ssbB_phylos
 ```
 
 ## 2.2 Import your own data from SuperSegger
@@ -257,7 +261,15 @@ contains the connections between the daughter and mother cells, but then
 in a different format, more commonly used to plot network data (for
 instance social networks, or protein cascades). We’ll look into how we
 can use this [later in the tutorial](#5.1-Other-Network-Plots), but for
-now you can already have a quick look by plotting the network:
+now you can already have a quick look by plotting the network. For this, first
+install and load `igraph`:
+
+```r
+install.packages("igraph")
+library("igraph")
+```
+
+Now, you can plot the network:
 
 ``` r
 plot(myTreeNetwork)
@@ -668,7 +680,7 @@ ggplotly(yplot_clade_animate)
 
 What you probably are still waiting for (at least I would\!) is plots
 where the intermediate states of the cell cycle are also put inside the
-phylogenetic tree. This is still in the making\! Another thing which I
+phylogenetic tree. This is still in the making. Another thing which I
 would really like to add is single cell images.
 
 If you have other ideas, suggestions, questions or remarks, please let
