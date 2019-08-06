@@ -1,10 +1,16 @@
 
 <img src= "https://github.com/vrrenske/BactMAP/wiki/sup_raw.jpg" width="300">
 
+Go to:
+
+1. [`extr_OriginalStack()`](extr_Original)
+2. [`plotRaw()`](#plotraw)
+3. [`bactKymo()`](#bactkymo)
+3. [`prepForKymo()`](#prepforkymo)
 
 The functions below use the original TIFF images (or stacks) imported
 into bactMAP using [`extr_OriginalStack()`](extr_Original) combined with cell outline
-data, spot data and/or object data. [plotRaw()](#plotraw) is primarily meant to
+data, spot data and/or object data. [`plotRaw()`](#plotraw) is primarily meant to
 explore the segmentation output, while [`bactKymo()`](#bactkymo) can serve to quickly
 observe time-lapse data of single-cells or to make demographs of cells
 imaged at one time-point.
@@ -17,9 +23,8 @@ space.*
 ## Description
 
 To check segmentation, view TIFF images and/or show the localization of
-spots inside cells. ggplot2-based, so other geoms and theme layers can
-be
-added.
+spots inside cells. `plotRaw()` is ggplot2-based, so other geoms and theme layers can
+be added.
 
 ## Usage
 
@@ -109,14 +114,14 @@ all cells are ordered by cell length.
 When `timeD` is set to `TRUE`, `bactKymo()` makes kymographs of single
 cells. However, when ‘percDiv’ is set to true as well, bactKymo will
 make a kymograph of the average of all cell’s fluorescence over their
-length axis, binning cells by the moment of division they are in (see
+length axis, binning cells by the moment of division they are in (see 
 [`perc_Division()`](Vizualizing-Time-Lapses)).
 
-Other settings which can be changes are the bin size (in how many groups
+Other settings which can be changed are the bin size (in how many groups
 is the average fluorescence intensity over the cell length calculated),
-whether the bins are placed such, that they represent the cell length at
-that moment (`sizeAV=TRUE`, takes more computing time), and when using a
-demograph, whether the extreme values are removed (`cutoff_demograph`).
+whether the Y-axis should represent cell size (`sizeAV=TRUE`, takes more computing time)
+or a stretched range from cell pole to cell pole (`sizeAV=FALSE`), and finally,
+ when plotting a demograph, whether the extreme values should be removed (`cutoff_demograph`).
 
 The output will standardly be in the “viridis” color scale of the
 [`viridis
@@ -205,10 +210,6 @@ and saves loading time in between.
 ## Value
 
 One or multiple demographs/kymographs (see the details in arguments).
-
-## Author(s)
-
-Renske van Raaphorst
 
 ## Examples
 
