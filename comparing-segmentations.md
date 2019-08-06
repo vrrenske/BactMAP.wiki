@@ -62,7 +62,7 @@ library(bactMAP)
 ## 2\. Get the tutorial files on your computer.
 
 Download the tutorial datasets
-[here](https://veeninglab.com/f/comparing-segmentations.zip). Unzip and
+[here](https://veeninglab.com/f/comparing-segmentation.zip). Unzip and
 save the files.
 
 > Check the documentation of the *Staphylococcus aureus* subset
