@@ -18,7 +18,7 @@ When you want to have an overview of the localization of your fluorescent protei
 
 ### Plot subcellular localization & compare conditions/channels
 
-Most bactMAP plotting functions are made to visualize fluorescence localization (spots or objects) detected with segmentation or detection software inside the cell. The most general function, made for plotting the localization of fluorescent spots inside the cell, is [createPlotlist()](). A similar function to this is [plotObjects](), which does the same for intercellular objects as filaments. Then, [plotOverlay()]() can be used to plot datasets with multiple conditions and/or fluorescent channels.
+Most BactMAP plotting functions are made to visualize fluorescence localization (spots or objects) detected with segmentation or detection software inside the cell. The most general function, made for plotting the localization of fluorescent spots inside the cell, is [createPlotList()](). A similar function to this is [plotObjects](), which does the same for intercellular objects as filaments. Then, [plotOverlay()]() can be used to plot datasets with multiple conditions and/or fluorescent channels.
 
 Finally, [plotTracks()]() is a function to plot the localization of fluorescent spots in cells over time.
 
