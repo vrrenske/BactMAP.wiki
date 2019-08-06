@@ -120,7 +120,7 @@ output of `Oufti` and returns a list of dataframes, including the
 [`mesh`](mesh) (a dataframe describing the cell outlines & dimensions).
 For plotting the cell shape and internal localization over time, I need
 the [`mesh`](mesh) dataframe, so I will call for that one directly by
-puttin `$mesh` behind my call.
+putting `$mesh` behind my call.
 
 > `extr_Oufti()` takes a .mat or .csv file from Oufti and the argument
 > `mag`. `mag` is the magnification converter, or the pixel size of the
@@ -489,7 +489,7 @@ To save datasets in a format to be opened by R, use the argument
 instance, to save `myMesh`:
 
 ``` r
-save(myMesh, filename="myMesh.Rda")
+save(myMesh, file="myMesh.Rda")
 ```
 
 Alternatively, you can save your R dataframes as a `csv`. Note that this
@@ -672,7 +672,7 @@ time-based data. Finally, I decided to reduce the dimensions of my data
 [`TSClust`](https://cran.r-project.org/web/packages/TSclust/TSclust.pdf),
 which is dedicated to time-series clustering.
 
-> Please not that from now on I will use basic R code and common
+> Please note that from now on I will use basic R code and common
 > packages without going into much detail on these functions. I will add
 > links to their documentation so it should be possible to find out more
 > about them. If you have any questions on specific code, don’t hesitate
@@ -705,7 +705,7 @@ selection (or if you wish, skip this step below).
 I remove the cells from `cells_custom` and `cells_image`:
 
 ``` r
-class_eye <- read.csv("Fig4D-H/classification_eye.csv", header=TRUE)
+class_eye <- read.csv("Fig5D-H/classification_eye.csv", header=TRUE)
 
 cells_custom <- cells_custom[!cells_custom$cell%in%class_eye$cell,]
 cells_image$rawdata_turned <- cells_image$rawdata_turned[!cells_image$rawdata_turned$cell%in%class_eye$cell,]
