@@ -1,6 +1,8 @@
 To download BactMAP from gitHub, you need the R package **devtools**. To install devtools, run:
 
-`install.packages('devtools')`
+```r
+install.packages('devtools')
+```
 
 Then, install BactMAP:
 
