@@ -13,7 +13,7 @@ trajectory, squared displacement and track length are given.
 
 ## Format
 
-spotframe contains:
+**spotframe** contains:
 
   - **x** a numeric vector giving the x coordinate of the spot on the
     image frame
@@ -23,7 +23,9 @@ spotframe contains:
 
   - **frame** a numeric vector giving the number of the image frame
 
-when spots where tracked, the following columns are added:
+---------
+
+when** spots where tracked**, the following columns are added:
 
   - **trajectory** a numeric vector giving an index for the spot
     trajectory. when spot is not part of a trajectory, `trajectory == -1`
@@ -34,8 +36,10 @@ when spots where tracked, the following columns are added:
   - **trajectory\_length** a numeric vector giving the length (in
     frames) of the spot trajectory
 
-when cell information is given, the spot data is listed in
-“spots\_relative”, which include the above and the following:
+-------
+
+when **cell information is given**, the spot data is listed in
+`spots\_relative`, which includes the above and the following:
 
   - **l or Lmid** a numeric vector giving the relative localization over
     the length axis of the cell. `l` is given in pixels, `Lmid` in micron
