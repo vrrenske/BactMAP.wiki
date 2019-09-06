@@ -33,8 +33,8 @@ In this tutorial, we will recreate figure 3 from our preprint on BactMAP
 [`SuperSegger`](https://github.com/wiggins-lab/SuperSegger/wiki).
 
 All data you need is available on our [web
-page](veeninglab.com/bactmap). Download the datasets you need for this
-tutorial [here](veeninglab.com/bactmap/download-localization).
+page](https://veeninglab.com/bactmap). Download the datasets you need for this
+tutorial [here](https://veeninglab.com/bactmap/download-localization).
 
 [If you want to do this tutorial using your own data, check BactMAP’s
 import functions
